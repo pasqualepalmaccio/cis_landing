@@ -63,7 +63,7 @@ export const en: Dict = {
       {
         title: "For parents",
         items: [
-          "Extended hours until 17:30 with sport and workshops *(optional, paid)*",
+          "After-school club until 17:30–18:00 with sport, outdoor play and workshops *(included in tuition)*",
           "\"Parent in class\" days: spend a morning at school with your child",
           "Dedicated shuttles across the whole Alto Lago area",
         ],
@@ -187,7 +187,7 @@ export const en: Dict = {
         { value: "175", label: "school days" },
         { value: "5 weeks", label: "of breaks during the year" },
         { value: "11.5 weeks", label: "of summer, against 14 in Italian schools" },
-        { value: "8:30–15:30", label: "school day, with after-school club until 17:30" },
+        { value: "8:30–15:30", label: "school day, with after-school club included until 17:30–18:00" },
       ],
       note: "Christmas aligned with Italian schools. Also closed on 8 December, Easter Monday and 2 June. Optional camps in summer and during breaks.",
     },
@@ -247,10 +247,10 @@ export const en: Dict = {
       total: "Total annual recurring",
       totalNote: "excl. NSAF, meals, bus",
     },
-    siblings: "Siblings: 15% off annual tuition for the second child.",
+    siblings: "Siblings: 15% off annual tuition from the second child.",
     tiers: [
       { name: "Nursery – Year 2", ages: "ages 3–7", nsaf: 2000, tuition: 10500, registration: 1000 },
-      { name: "Year 3 – Year 6", ages: "ages 7–11", nsaf: 2000, tuition: 15000, registration: 1000 },
+      { name: "Year 3 – Year 9", ages: "ages 7–14", nsaf: 2000, tuition: 15000, registration: 1000 },
     ],
     schedule: {
       title: "Payment schedule for the 2027/28 school year",
@@ -264,7 +264,7 @@ export const en: Dict = {
         { id: "P5", due: "March 2028", what: "25% tuition", prek: 2625, grade: 3750 },
       ],
       total: "Total (NSAF + registration + tuition)",
-      note: "* School materials (books, approx. €750) billed in June together with P2. Cafeteria (approx. €1,650/year, optional) billed in 3 instalments together with P3, P4 and P5. Bus (approx. €1,200/year, optional) invoiced separately.",
+      note: "* Books and learning materials are not included. Cafeteria and school bus are optional services, with fees to be confirmed.",
     },
     notes: [
       "* NSAF: New Student Admission Fee, paid once at enrolment. Fees exclude meals, bus and materials.",

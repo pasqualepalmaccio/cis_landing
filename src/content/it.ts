@@ -65,7 +65,7 @@ export const it = {
       {
         title: "Per i genitori",
         items: [
-          "Orario esteso fino alle 17:30 con sport e laboratori *(facoltativo, a pagamento)*",
+          "Doposcuola fino alle 17:30–18:00 con sport, gioco all'aperto e laboratori *(incluso nella retta)*",
           "Giornate «Un genitore in classe»: passate una mattina a scuola con vostro figlio",
           "Navette dedicate su tutto l'Alto Lago",
         ],
@@ -211,7 +211,7 @@ export const it = {
         { value: "175", label: "giorni di scuola" },
         { value: "5 settimane", label: "di pause durante l'anno" },
         { value: "11,5 settimane", label: "di estate, contro le 14 delle scuole italiane" },
-        { value: "8:30–15:30", label: "la giornata scolastica, con il doposcuola fino alle 17:30" },
+        { value: "8:30–15:30", label: "la giornata scolastica, con il doposcuola incluso fino alle 17:30–18:00" },
       ],
       note: "Natale in linea con le scuole italiane. Chiuso anche l'8 dicembre, il Lunedì dell'Angelo e il 2 giugno. Campus facoltativi in estate e durante le pause.",
     },
@@ -271,10 +271,10 @@ export const it = {
       total: "Totale annuo ricorrente",
       totalNote: "escl. NSAF, mensa, bus",
     },
-    siblings: "Fratelli: per il secondo figlio la retta annuale ha il 15% di sconto.",
+    siblings: "Fratelli: dal secondo figlio la retta annuale ha il 15% di sconto.",
     tiers: [
       { name: "Nursery – Year 2", ages: "età 3–7", nsaf: 2000, tuition: 10500, registration: 1000 },
-      { name: "Year 3 – Year 6", ages: "età 7–11", nsaf: 2000, tuition: 15000, registration: 1000 },
+      { name: "Year 3 – Year 9", ages: "età 7–14", nsaf: 2000, tuition: 15000, registration: 1000 },
     ],
     schedule: {
       title: "Piano di pagamento per l'anno scolastico 2027/28",
@@ -288,7 +288,7 @@ export const it = {
         { id: "P5", due: "Marzo 2028", what: "25% retta", prek: 2625, grade: 3750 },
       ],
       total: "Totale (NSAF + iscrizione + retta)",
-      note: "* Materiale scolastico (libri, circa €750) addebitato a giugno insieme a P2. Mensa (circa €1.650/anno, opzionale) addebitata in 3 rate insieme a P3, P4 e P5. Bus (circa €1.200/anno, opzionale) fatturato separatamente.",
+      note: "* Libri e materiale didattico non sono inclusi. Mensa e scuolabus sono servizi facoltativi, con tariffa in definizione.",
     },
     notes: [
       "* NSAF: New Student Admission Fee, versata una sola volta al momento dell'iscrizione. Rette escluse mensa, bus e materiali.",
