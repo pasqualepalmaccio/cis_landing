@@ -29,3 +29,10 @@ Aggiunta la sezione «Il modulo per scaricare rette e pagamenti» (IT/EN), la vo
 - Modulo non valido: 422, nei log solo i nomi dei campi.
 - Invio vero dal browser con un contatto di prova: 201; nel CRM la scheda «Prova Sito Rette» (prova-rette@example.org) è LEAD con etichetta `rette-2027-28`. Nessun errore `[rette]` nei log. La scheda di prova va archiviata dalla segreteria.
 - Non verificato: la build locale (l'ambiente di lavoro non apre porte); ha fatto fede la build sul server.
+
+## Revisione (30/11/2026, pomeriggio): prezzi solo nel PDF
+La scuola ha ribaltato la scelta sui prezzi: «I prezzi si vedono solo scaricandoli». Commit fe378d4:
+- schede con retta, iscrizione e NSAF nascoste (`SHOW_PRICES = false` in `fees.tsx`); i dati restano nel contenuto ma non arrivano alla pagina;
+- nella pagina early bird tolto il totale di NSAF e iscrizione dalla scheda dello sconto del 50%.
+Restano visibili, per scelta: la pre-prenotazione di €1.500 (è l'importo del bonifico richiesto) e i termini contrattuali early bird, che citano anche il totale di NSAF e iscrizione. I termini non si toccano senza la scuola: cambiarli cambierebbe anche l'impronta registrata sulle prenotazioni.
+Verifica live: nessun importo in /it e /en; in /it/early-bird e /en/early-bird solo €1.500 e il totale dentro i termini. Pulsante del PDF presente.
