@@ -20,6 +20,11 @@ const ICONS: IconName[] = ["flower", "mortarboard"];
    Per rimetterlo basta portare questo valore a true. */
 const SHOW_SCHEDULE = false;
 
+/* Anche le schede con gli importi sono nascoste: la scuola vuole che i prezzi
+   si vedano solo scaricando il PDF (30/11/2026). I dati restano nel contenuto
+   ma non arrivano alla pagina. Per rimetterle basta portare questo a true. */
+const SHOW_PRICES = false;
+
 /* Le rette su fondo Blu Lario: due schede di prezzo e, sotto, il piano delle
    cinque rate, che resta una tabella perché è un dato a due dimensioni. I
    totali si calcolano dalle righe: non c'è un numero scritto due volte. */
@@ -32,15 +37,17 @@ export function Fees({ lang, t }: { lang: Lang; t: Dict["fees"] }) {
     <Section id="rette" tone="navy">
       <SectionHead eyebrow={t.eyebrow} title={t.title} lead={t.lead} />
 
-      <div className="grid gap-6 md:grid-cols-2">
+      {SHOW_PRICES && (
+      <div className="mb-6 grid gap-6 md:grid-cols-2">
         {t.tiers.map((tier, i) => (
           <Reveal key={tier.name} delay={i * 0.12}>
             <PriceCard lang={lang} t={t} tier={tier} icon={ICONS[i] ?? "flower"} />
           </Reveal>
         ))}
       </div>
+      )}
 
-      <Reveal className="mt-6">
+      <Reveal>
         <p className={`rounded-[20px] border-l-4 border-l-gold-500 px-6 py-4 font-semibold text-heading shadow-float ${CARD}`}>{t.siblings}</p>
       </Reveal>
 

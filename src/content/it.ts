@@ -262,7 +262,7 @@ export const it = {
   fees: {
     eyebrow: "Costi",
     title: "Rette trasparenti, fin dall'inizio",
-    lead: "Tre voci semplici da capire — nessuna sorpresa in corso d'anno.",
+    lead: "Retta, iscrizione e NSAF, con le rate e le scadenze: è tutto nel documento rette e pagamenti 2027/28, che scarichi qui sotto.",
     labels: {
       nsaf: "NSAF",
       nsafNote: "una tantum, all'iscrizione",

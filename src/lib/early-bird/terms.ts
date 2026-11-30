@@ -3,13 +3,13 @@ import { createHash } from "node:crypto";
 import type { Lang } from "@/content";
 import { earlyBirdTerms, WITHDRAWAL_EMAIL } from "@/content/early-bird-terms";
 
-import { earlyBirdVars, fillVars } from "./vars";
+import { fillVars, termsVars } from "./vars";
 
 /** I termini come li vede la famiglia, con importi ed email riempiti dalla
  *  fonte unica. Senza l'email del recesso resta un segnaposto visibile, e
  *  l'interruttore tiene il modulo spento. */
 export function filledTerms(lang: Lang) {
-  const vars = { ...earlyBirdVars(lang), email: WITHDRAWAL_EMAIL ?? (lang === "it" ? "[email da indicare]" : "[email to be provided]") };
+  const vars = { ...termsVars(lang), email: WITHDRAWAL_EMAIL ?? (lang === "it" ? "[email da indicare]" : "[email to be provided]") };
   const t = earlyBirdTerms[lang];
   return {
     title: t.title,

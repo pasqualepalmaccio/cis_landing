@@ -238,7 +238,7 @@ export const en: Dict = {
   fees: {
     eyebrow: "Fees",
     title: "Transparent fees, from day one",
-    lead: "Three simple line items to understand — no surprises during the year.",
+    lead: "Tuition, registration and NSAF, with instalments and due dates: it's all in the 2027/28 fees and payments document, which you can download below.",
     labels: {
       nsaf: "NSAF",
       nsafNote: "one-time, at enrolment",

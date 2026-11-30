@@ -38,7 +38,7 @@ export function earlyBirdOnSite(now: Date = new Date()): boolean {
   return EARLY_BIRD.SITE_LINKS && now.getTime() <= new Date(EARLY_BIRD.deadline).getTime();
 }
 
-/* I segnaposto fra graffe ({prebooking}, {combined}, {places}) si
+/* I segnaposto fra graffe ({prebooking}, {places}) si
    riempiono con gli importi qui sopra, nel formato della lingua. */
 export const earlyBirdCopy = {
   it: {
@@ -77,7 +77,7 @@ export const earlyBirdCopy = {
     lead: "Per le famiglie che scelgono per prime CIS, con ingresso a settembre 2027.",
     offers: [
       { value: "15%", title: "di sconto sulla retta", body: "sul primo anno del tuo bambino, per l'ingresso a settembre 2027" },
-      { value: "50%", title: "di sconto su NSAF e iscrizione annuale", body: "la metà di NSAF e iscrizione annuale ({combined} in totale)" },
+      { value: "50%", title: "di sconto su NSAF e iscrizione annuale", body: "la metà di NSAF e iscrizione annuale" },
       { value: "5 anni", title: "protezione dall'inflazione", body: "Il nostro listino resta bloccato per i primi cinque anni del tuo bambino, senza aumenti." },
     ],
     how: {
@@ -143,7 +143,7 @@ export const earlyBirdCopy = {
     lead: "For the families who choose CIS first, for entry in September 2027.",
     offers: [
       { value: "15%", title: "off tuition", body: "on your child's first year, for entry in September 2027" },
-      { value: "50%", title: "off NSAF and annual registration", body: "half of the NSAF and annual registration ({combined} combined)" },
+      { value: "50%", title: "off NSAF and annual registration", body: "half of the NSAF and annual registration" },
       { value: "5 years", title: "inflation protection", body: "Our price list stays frozen for your child's first five years, with no increases." },
     ],
     how: {
