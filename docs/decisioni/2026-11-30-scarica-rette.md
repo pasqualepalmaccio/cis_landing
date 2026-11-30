@@ -23,5 +23,9 @@ Piano funnel concordato con la scuola: il PDF rette e pagamenti 2027/28 si scari
 ## Informativa
 Aggiunta la sezione «Il modulo per scaricare rette e pagamenti» (IT/EN), la voce nella base giuridica e nei tempi. Le altre revisioni dell'informativa in sospeso restano in sospeso.
 
-## Verifica
-(da completare al rilascio)
+## Verifica (30/11/2026)
+- Commit 0566783 live sul container (SOURCE_COMMIT controllato).
+- PDF servito: 200, application/pdf, 2.293.474 byte. Pulsante presente in /it, /en e /it/early-bird; sezione nell'informativa presente.
+- Modulo non valido: 422, nei log solo i nomi dei campi.
+- Invio vero dal browser con un contatto di prova: 201; nel CRM la scheda «Prova Sito Rette» (prova-rette@example.org) è LEAD con etichetta `rette-2027-28`. Nessun errore `[rette]` nei log. La scheda di prova va archiviata dalla segreteria.
+- Non verificato: la build locale (l'ambiente di lavoro non apre porte); ha fatto fede la build sul server.
