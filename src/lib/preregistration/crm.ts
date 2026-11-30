@@ -1,8 +1,8 @@
 /* Chiamate al CRM, solo lato server. La chiave sta in CRM_API_KEY (variabile
    di runtime in Coolify, mai nell'immagine né nel bundle del browser). */
 
-export type AttemptKind = "preregistration" | "open-day" | "early-bird" | "check-in";
-export const ATTEMPT_KINDS: readonly AttemptKind[] = ["preregistration", "open-day", "early-bird", "check-in"];
+export type AttemptKind = "preregistration" | "open-day" | "early-bird" | "check-in" | "price-download";
+export const ATTEMPT_KINDS: readonly AttemptKind[] = ["preregistration", "open-day", "early-bird", "check-in", "price-download"];
 
 export type CrmOutcome =
   /** `result`: esito dichiarato dal CRM (per l'Open Day: confirmed | waitlist). */
@@ -123,6 +123,25 @@ export async function sendCheckIn(slug: string, body: unknown): Promise<CrmOutco
   }
 }
 
+/** Richiesta del PDF rette (record docs/decisioni/2026-11-30-scarica-rette.md).
+ *  `/leads` non è idempotente: un ritentativo dopo un timeout può creare una
+ *  seconda scheda, che il CRM segna come possibile doppione. Successo solo con
+ *  201, id del contatto e nessun dryRun. */
+export async function sendPriceDownload(body: unknown): Promise<CrmOutcome> {
+  try {
+    const { status, json } = await call("POST", "/leads", body);
+    const j = json as Json;
+    const contact = j?.contact as Json;
+    if (status === 201 && !j?.dryRun && typeof contact?.id === "string") {
+      return { status: "delivered", contactId: contact.id, recordId: contact.id };
+    }
+    if (status === 400 || status === 409 || status === 422) return { status: "rejected", error: `${status} ${errorCode(json)}` };
+    return { status: "failed", error: `${status} ${errorCode(json) || "risposta inattesa"}`.slice(0, 500) };
+  } catch (error) {
+    return { status: "failed", error: error instanceof Error ? error.message : String(error) };
+  }
+}
+
 /** Un tipo sconosciuto è un errore, mai un'altra destinazione: altrimenti
  *  finirebbe sull'endpoint sbagliato e fuori da ogni riconciliazione. */
 function unknownKind(kind: never): never {
@@ -145,12 +164,15 @@ export function sendAttempt(kind: AttemptKind, payload: unknown): Promise<CrmOut
     }
     case "preregistration":
       return sendPreRegistration(payload);
+    case "price-download":
+      return sendPriceDownload((payload as { body: unknown }).body);
     default:
       return unknownKind(kind);
   }
 }
 
-const BY_KEY: Record<AttemptKind, string> = {
+/* price-download non ha una ricerca per chiave: si verifica alla consegna. */
+const BY_KEY: Record<Exclude<AttemptKind, "price-download">, string> = {
   preregistration: "/pre-registrations/by-key/",
   "open-day": "/events/registrations/by-key/",
   "early-bird": "/early-bird-bookings/by-key/",
@@ -159,6 +181,7 @@ const BY_KEY: Record<AttemptKind, string> = {
 
 /** Il record esiste davvero nel CRM? true / false / null = non si sa. */
 export async function existsInCrm(idempotencyKey: string, kind: AttemptKind = "preregistration"): Promise<boolean | null> {
+  if (kind === "price-download") return null;
   const base = BY_KEY[kind];
   if (!base) throw new Error(`tipo di tentativo sconosciuto: ${String(kind)}`);
   try {

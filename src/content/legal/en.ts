@@ -79,6 +79,16 @@ export const legalEn: LegalDict = {
           "In the management system only people authorised by the school can see them.",
         ],
       },
+      {
+        title: "The form to download fees and payments",
+        paragraphs: [
+          "To download the fees and payments document we ask for your first and last name and email. They are needed to give you the document. We also record the date and time of the request and an encrypted fingerprint of your IP address, never the address itself, to recognise automated submissions.",
+          "We use them to give you the document you ask for (Art. 6(1)(b) GDPR) and to write to you once, afterwards, to ask whether you would like us to contact you (legitimate interest, Art. 6(1)(f) GDPR). You can object at any time by writing to us. We send school updates only if you tick the optional box and confirm your address from the link you receive (Art. 6(1)(a) GDPR).",
+          "In the management system the request creates a record with a label showing that you downloaded the fees. If your email was already there, the school office merges the two records.",
+          "The record is kept as long as needed to follow up on your interest in the school, and you can ask us to delete it at any time. The website server keeps a technical safety copy of the request, emptied 30 days after the management system has recorded it.",
+          "In the management system only people authorised by the school can see them.",
+        ],
+      },
       ...(SUBMISSION_ENABLED
         ? [
             {
@@ -103,6 +113,7 @@ export const legalEn: LegalDict = {
           "Handling your Meet & Discover CIS registration: needed to follow up on your request (Art. 6(1)(b) GDPR).",
           "Handling your early-bird pre-booking: performance of the contract (Art. 6(1)(b) GDPR) and accounting and tax obligations on the payment (Art. 6(1)(c) GDPR).",
           "Recording your attendance at an event and asking you once, afterwards, whether you would like us to contact you: legitimate interest (Art. 6(1)(f) GDPR).",
+          "Giving you the fees and payments document you ask for (Art. 6(1)(b) GDPR) and asking you once, afterwards, whether you would like us to contact you: legitimate interest (Art. 6(1)(f) GDPR).",
           ...when(Boolean(TRACKING_ENABLED && DECLARED.ga4), "Visit statistics: only with your consent (Art. 6(1)(a) GDPR)."),
           ...when(Boolean(TRACKING_ENABLED && (DECLARED.googleAds || DECLARED.metaPixel)), "Measuring our ads and showing them to people who have visited the site (remarketing): only with your consent (Art. 6(1)(a) GDPR)."),
           "Sending you updates about the school: only if you ask for them and confirm your address (Art. 6(1)(a) GDPR).",
@@ -138,7 +149,7 @@ export const legalEn: LegalDict = {
         title: "How long",
         paragraphs: [
           "Technical browsing data stays in the server logs only as long as needed for security.",
-          "For Meet & Discover CIS registrations, event check-ins, early-bird pre-bookings and pre-registration, the periods are in the dedicated sections.",
+          "For Meet & Discover CIS registrations, event check-ins, fee document requests, early-bird pre-bookings and pre-registration, the periods are in the dedicated sections.",
           TRACKING_ENABLED
             ? "Each cookie's lifetime is listed in the cookie policy. Emails are kept as long as we need them to handle your request."
             : "Emails are kept as long as we need them to handle your request.",

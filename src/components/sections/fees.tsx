@@ -5,6 +5,7 @@ import { Section } from "../layout/section";
 import { Reveal } from "../motion/reveal";
 import { SectionHead } from "../section-head";
 import { CARD } from "../ui/card";
+import { FeesDownload } from "./fees-download";
 import { IconBadge } from "../ui/icon-badge";
 import type { IconName } from "../ui/icons";
 import { STACK } from "../ui/stack-table";
@@ -41,6 +42,10 @@ export function Fees({ lang, t }: { lang: Lang; t: Dict["fees"] }) {
 
       <Reveal className="mt-6">
         <p className={`rounded-[20px] border-l-4 border-l-gold-500 px-6 py-4 font-semibold text-heading shadow-float ${CARD}`}>{t.siblings}</p>
+      </Reveal>
+
+      <Reveal className="mt-8">
+        <FeesDownload lang={lang} />
       </Reveal>
 
       {SHOW_SCHEDULE && (

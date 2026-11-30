@@ -82,6 +82,16 @@ export const legalIt = {
           "Nel gestionale li vedono solo le persone autorizzate dalla scuola.",
         ],
       },
+      {
+        title: "Il modulo per scaricare rette e pagamenti",
+        paragraphs: [
+          "Per scaricare il documento con rette e pagamenti ti chiediamo nome, cognome ed email. Sono necessari per darti il documento. Registriamo anche data e ora della richiesta e un'impronta cifrata del tuo indirizzo IP, mai l'indirizzo in chiaro, per riconoscere gli invii automatici.",
+          "Li usiamo per darti il documento, su tua richiesta (art. 6.1.b GDPR), e per scriverti una volta, dopo, per chiederti se vuoi essere ricontattato (legittimo interesse, art. 6.1.f GDPR). Puoi opporti in qualsiasi momento scrivendoci. Gli aggiornamenti sulla scuola li inviamo solo se spunti la casella facoltativa e confermi l'indirizzo dal link che ricevi (art. 6.1.a GDPR).",
+          "Nel gestionale la richiesta crea una scheda con un'etichetta che indica che hai scaricato le rette. Se la tua email era già presente, la segreteria unisce le due schede.",
+          "La scheda resta finché serve a seguire il tuo interesse per la scuola, e puoi chiederne la cancellazione in qualsiasi momento. Il server del sito tiene una copia tecnica di sicurezza della richiesta, che si svuota 30 giorni dopo che il gestionale l'ha registrata.",
+          "Nel gestionale li vedono solo le persone autorizzate dalla scuola.",
+        ],
+      },
       ...(SUBMISSION_ENABLED
         ? [
             {
@@ -106,6 +116,7 @@ export const legalIt = {
           "Gestire la tua iscrizione al Meet & Discover CIS: serve a dare seguito alla tua richiesta (art. 6.1.b GDPR).",
           "Gestire la pre-prenotazione early bird: esecuzione del contratto (art. 6.1.b GDPR) e obblighi contabili e fiscali sul pagamento (art. 6.1.c GDPR).",
           "Registrare la presenza a un evento e chiederti una volta, dopo, se vuoi essere ricontattato: legittimo interesse (art. 6.1.f GDPR).",
+          "Darti il documento con rette e pagamenti che ci chiedi (art. 6.1.b GDPR) e chiederti una volta, dopo, se vuoi essere ricontattato: legittimo interesse (art. 6.1.f GDPR).",
           ...when(Boolean(TRACKING_ENABLED && DECLARED.ga4), "Statistiche di visita: solo con il tuo consenso (art. 6.1.a GDPR)."),
           ...when(Boolean(TRACKING_ENABLED && (DECLARED.googleAds || DECLARED.metaPixel)), "Misurare i nostri annunci e mostrarli a chi ha già visitato il sito (remarketing): solo con il tuo consenso (art. 6.1.a GDPR)."),
           "Mandarti aggiornamenti sulla scuola: solo se li chiedi e confermi l'indirizzo (art. 6.1.a GDPR).",
@@ -141,7 +152,7 @@ export const legalIt = {
         title: "Per quanto tempo",
         paragraphs: [
           "I dati tecnici di navigazione restano nei log del server solo per il tempo necessario alla sicurezza del sito.",
-          "Per l'iscrizione al Meet & Discover CIS, la registrazione della presenza, la pre-prenotazione early bird e la pre-registrazione i tempi sono indicati nelle sezioni dedicate.",
+          "Per l'iscrizione al Meet & Discover CIS, la registrazione della presenza, la richiesta di rette e pagamenti, la pre-prenotazione early bird e la pre-registrazione i tempi sono indicati nelle sezioni dedicate.",
           TRACKING_ENABLED
             ? "La durata di ogni cookie è indicata nella cookie policy. Le email restano finché servono a gestire la tua richiesta."
             : "Le email restano finché servono a gestire la tua richiesta.",

@@ -14,7 +14,9 @@ export async function recordOutcome(sql: Sql, id: string, outcome: CrmOutcome, k
     await sql`
       update preregistration_attempts set status = 'delivered', attempts = attempts + 1, last_attempt_at = now(), last_error = null,
         delivered_at = now(), crm_contact_id = ${outcome.contactId}, crm_record_id = ${outcome.recordId}, crm_result = ${outcome.result ?? null},
-        crm_prereg_id = ${kind === "preregistration" ? outcome.recordId : null}
+        crm_prereg_id = ${kind === "preregistration" ? outcome.recordId : null},
+        -- /leads non ha una ricerca per chiave: il 201 con l'id del contatto è la verifica.
+        verified_at = ${kind === "price-download" ? sql`now()` : sql`verified_at`}
       where id = ${id}`;
     return;
   }
@@ -47,7 +49,7 @@ export async function retryDue(sql: Sql, limit = 20): Promise<Record<string, num
 /** Soglia di ritardo per tipo: Open Day ed early bird hanno una data fissa e
  *  posti contati, quindi 15 minuti; la pre-registrazione un'ora; la presenza
  *  all'ingresso 5 minuti, perché la persona è ancora in sala. */
-const OVERDUE_MINUTES: Record<AttemptKind, number> = { preregistration: 60, "open-day": 15, "early-bird": 15, "check-in": 5 };
+const OVERDUE_MINUTES: Record<AttemptKind, number> = { preregistration: 60, "open-day": 15, "early-bird": 15, "check-in": 5, "price-download": 60 };
 
 /** Ciò che chiede una persona: non consegnati oltre la soglia, respinti dal
  *  CRM e (per l'early bird) invii non validi salvati per il recupero. */
