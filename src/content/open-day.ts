@@ -137,7 +137,7 @@ const it = {
     invalidBody: "Controlla i campi e riprova.",
     contact: "Per qualsiasi dubbio scrivi a",
   },
-  preRegistration: "Vai alla pre-registrazione",
+  preRegistration: "Sono interessato",
 };
 
 export type OpenDayCopy = typeof it;
@@ -234,7 +234,7 @@ const en: OpenDayCopy = {
     invalidBody: "Please check the fields and try again.",
     contact: "For any questions write to",
   },
-  preRegistration: "Go to pre-registration",
+  preRegistration: "I'm interested",
 };
 
 export const openDayCopy: Record<Lang, OpenDayCopy> = { it, en };
