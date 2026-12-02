@@ -17,7 +17,7 @@ export const it = {
       { href: "#sicurezza", label: "Sicurezza" },
       { href: "#percorso", label: "Percorso" },
     ],
-    cta: "Pre-iscriviti ora",
+    cta: "Sono interessato",
     back: "Torna al sito",
     menu: "Menu",
     close: "Chiudi",
@@ -41,7 +41,7 @@ export const it = {
     eyebrow: "Apertura settembre 2027 · Dai 3 ai 14 anni",
     titleLines: ["Colico International School,", "sul Lago di Como"],
     sub: "Il mondo come aula, il Lago come casa.",
-    cta: "Assicurati un posto tra i primi",
+    cta: "Sono interessato",
     scroll: "Scorri",
     facts: [
       { value: "3–14", label: "anni" },
@@ -323,7 +323,7 @@ export const it = {
     eyebrow: "Pre-registrazione",
     title: "Assicurati un posto tra le prime famiglie",
     lead: "Le pre-iscrizioni aprono in autunno 2026. Compila il modulo: ti scriviamo prima degli altri e hai la precedenza in lista.",
-    cta: "Compila la pre-iscrizione",
+    cta: "Sono interessato",
     note: "Bastano pochi minuti e non ti impegna a nulla. Non è un'iscrizione.",
   },
   footer: {
@@ -477,7 +477,7 @@ export const it = {
         },
       ],
     },
-    cta: "Registra il tuo interesse",
+    cta: "Sono interessato",
   },
 };
 

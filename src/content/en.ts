@@ -17,7 +17,7 @@ export const en: Dict = {
       { href: "#sicurezza", label: "Safety" },
       { href: "#percorso", label: "Timeline" },
     ],
-    cta: "Pre-register now",
+    cta: "I'm interested",
     back: "Back to site",
     menu: "Menu",
     close: "Close",
@@ -39,7 +39,7 @@ export const en: Dict = {
     eyebrow: "Opening September 2027 · Ages 3 to 14",
     titleLines: ["Colico International School,", "on Lake Como"],
     sub: "The world as a classroom, the lake as home.",
-    cta: "Secure a spot among the first",
+    cta: "I'm interested",
     scroll: "Scroll",
     facts: [
       { value: "3–14", label: "years old" },
@@ -299,7 +299,7 @@ export const en: Dict = {
     eyebrow: "Pre-registration",
     title: "Secure a spot among the first families",
     lead: "Pre-enrolment opens in autumn 2026. Fill in the form and we'll write to you before anyone else, with priority on the list.",
-    cta: "Complete your pre-registration",
+    cta: "I'm interested",
     note: "It takes a few minutes and commits you to nothing. It isn't an enrolment.",
   },
   footer: {
@@ -453,6 +453,6 @@ export const en: Dict = {
         },
       ],
     },
-    cta: "Register your interest",
+    cta: "I'm interested",
   },
 };
