@@ -23,7 +23,7 @@ export function EventSection({ lang }: { lang: Lang }) {
   return (
     <EventGate>
       <Section id="evento" tone="ivory">
-        <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:gap-16">
+        <div className="grid items-start lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:gap-x-16">
           <SectionHead eyebrow={t.eyebrow} title={t.title} lead={t.lead} />
           <Reveal>
             <div className={`rounded-[20px] border-t-4 border-t-gold-500 p-8 shadow-float ${CARD}`}>
