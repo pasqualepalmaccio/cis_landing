@@ -4,7 +4,9 @@ import { SplitWords } from "./motion/split-words";
 /** La scala dei titoli di sezione: una sola, qui. */
 export const SECTION_TITLE = "font-display text-[clamp(1.9rem,3.8vw,2.9rem)] font-semibold leading-[1.1] text-heading";
 
-type Props = { eyebrow: string; title: string; lead?: string; align?: "left" | "center"; id?: string };
+/* `title`: una riga, oppure più righe che vanno sempre a capo nello stesso
+   punto (la sezione evento ricalca le due righe del Meet & Discover). */
+type Props = { eyebrow: string; title: string | readonly string[]; lead?: string; align?: "left" | "center"; id?: string };
 
 /* I colori vengono dal tono della sezione: Cremisi sul chiaro, Oro chiaro sul blu. */
 export function Eyebrow({ children }: { children: string }) {
@@ -28,7 +30,7 @@ export function SectionHead({ eyebrow, title, lead, align = "left", id }: Props)
         <Eyebrow>{eyebrow}</Eyebrow>
       </Reveal>
       <h2 id={id} className={`mt-4 max-w-3xl text-balance ${SECTION_TITLE}`}>
-        <SplitWords lines={[title]} />
+        <SplitWords lines={typeof title === "string" ? [title] : [...title]} />
       </h2>
       {lead && (
         <Reveal delay={0.2}>

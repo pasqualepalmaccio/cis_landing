@@ -1,17 +1,19 @@
 import { localeOf } from "@/lib/format";
 
 import type { Lang } from "./index";
+import { openDayCopy } from "./open-day";
 
-/* L'evento in presenza del 16 dicembre 2026 (richiesta del cliente, 2/12/2026).
+/* Il Meet & Discover CIS del 16 dicembre 2026 (richiesta del cliente, 2/12/2026).
    Una sezione in home, subito dopo l'apertura, e una casella facoltativa nel
    modulo di pre-registrazione: lo scopo è far pre-registrare le famiglie e
-   farle venire a Colico quel giorno. Non è un Meet & Discover: niente turni,
-   posti o pagina a parte, solo una risposta in più che arriva al CRM.
+   farle venire all'incontro quel giorno. Non usa il modulo eventi del CRM:
+   niente turni né posti contati, quindi niente «prenota», solo «Sono
+   interessato» e una risposta in più che arriva al CRM.
    Record: docs/decisioni/2026-12-02-interessato-prezzi-evento.md
 
-   I testi fra parentesi quadre sono SEGNAPOSTO: ora, luogo e programma non li
-   abbiamo ancora. La data non si scrive nei testi: sta solo qui sotto e i testi
-   la ricevono con {date}. */
+   I testi ricalcano il primo Meet & Discover (decisione del titolare): nome,
+   titolo e testo si leggono da open-day.ts, non sono copiati qui. La data, l'ora
+   e il luogo stanno solo qui sotto. */
 export const EVENT = {
   /** Interruttore unico: spento, spariscono insieme la sezione in home e la
    *  casella nel modulo, e il modulo non manda più il campo al CRM. */
@@ -21,7 +23,13 @@ export const EVENT = {
   date: "2026-12-16",
   /** Fino a quando si propone: tutta la giornata dell'evento, ora di Roma. */
   until: "2026-12-16T23:59:59+01:00",
-} as const;
+  /** Ora e luogo non ancora confermati (2/12/2026): finché sono null la sezione
+   *  e la conferma dicono che saranno comunicati a breve. Quando arrivano si
+   *  scrivono qui, per esempio "09:30" e "Itaka lounge, Via Montecchio Nord 21,
+   *  Colico", e compaiono da soli. */
+  time: null as string | null,
+  place: null as string | null,
+};
 
 /** Il parametro dell'indirizzo con cui la sezione evento apre il modulo con
  *  la casella già spuntata: /it/registrazione?evento=1 */
@@ -33,78 +41,78 @@ export function eventOnSite(now: Date = new Date()): boolean {
   return EVENT.ENABLED && now.getTime() <= new Date(EVENT.until).getTime();
 }
 
-/** La data dell'evento nel formato della lingua: «mercoledì 16 dicembre 2026»,
- *  «Wednesday, 16 December 2026». A mezzogiorno di Roma, per non cambiare
- *  giorno con il fuso. */
-export function eventDate(lang: Lang, weekday = true): string {
-  return new Intl.DateTimeFormat(localeOf(lang), {
-    timeZone: "Europe/Rome",
-    ...(weekday ? { weekday: "long" as const } : {}),
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  }).format(new Date(`${EVENT.date}T12:00:00+01:00`));
+/* A mezzogiorno di Roma, per non cambiare giorno con il fuso. */
+const noon = () => new Date(`${EVENT.date}T12:00:00+01:00`);
+
+/** «mercoledì 16 dicembre 2026», «Wednesday, 16 December 2026». */
+export function eventDate(lang: Lang): string {
+  return new Intl.DateTimeFormat(localeOf(lang), { timeZone: "Europe/Rome", weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(noon());
 }
 
 /** «16 dicembre», «16 December»: per le frasi brevi. */
 export function eventDay(lang: Lang): string {
-  return new Intl.DateTimeFormat(localeOf(lang), { timeZone: "Europe/Rome", day: "numeric", month: "long" }).format(new Date(`${EVENT.date}T12:00:00+01:00`));
+  return new Intl.DateTimeFormat(localeOf(lang), { timeZone: "Europe/Rome", day: "numeric", month: "long" }).format(noon());
 }
 
+/* {name} è il nome dell'evento (da open-day.ts), {day} il giorno, {time} e
+   {place} l'ora e il luogo quando ci sono. */
 const it = {
   section: {
-    eyebrow: "Evento in presenza",
-    title: "Ti aspettiamo a Colico il {day}",
-    lead: "[COSA SUCCEDE ALL'EVENTO: DA CONFERMARE]",
-    facts: {
-      date: "Quando",
-      time: "Ora",
-      place: "Dove",
-    },
-    time: "[ORA DA CONFERMARE]",
-    place: "[LUOGO DA CONFERMARE]",
+    facts: { date: "Quando", time: "Ora", place: "Dove" },
+    soon: "Orario e luogo saranno comunicati a breve.",
     cta: "Sono interessato",
-    note: "Compila la pre-registrazione: la partecipazione all'evento è già spuntata.",
+    note: "Compila la pre-registrazione: la partecipazione al {name} è già spuntata.",
   },
   form: {
-    label: "Partecipo all'evento del {day} a Colico",
+    label: "Partecipo al {name} del {day}",
     sub: "Facoltativo. Ci aiuta a organizzare la giornata.",
   },
   /** Riga in più nella conferma, solo con la pre-registrazione registrata (201). */
-  delivered: "Ti aspettiamo {date}, [ORA DA CONFERMARE], [LUOGO DA CONFERMARE].",
+  delivered: {
+    soon: "Ti aspettiamo al {name} del {day}. Orario e luogo te li comunicheremo a breve.",
+    known: "Ti aspettiamo al {name} del {day} alle {time}: {place}.",
+  },
 };
 
 export type EventCopy = typeof it;
 
 const en: EventCopy = {
   section: {
-    eyebrow: "In-person event",
-    title: "Join us in Colico on {day}",
-    lead: "[WHAT HAPPENS AT THE EVENT: TO BE CONFIRMED]",
-    facts: {
-      date: "When",
-      time: "Time",
-      place: "Where",
-    },
-    time: "[TIME TO BE CONFIRMED]",
-    place: "[VENUE TO BE CONFIRMED]",
+    facts: { date: "When", time: "Time", place: "Where" },
+    soon: "Time and venue will be announced soon.",
     cta: "I'm interested",
-    note: "Fill in the pre-registration form: attending the event is already ticked.",
+    note: "Fill in the pre-registration form: attending {name} is already ticked.",
   },
   form: {
-    label: "I'll attend the event in Colico on {day}",
+    label: "I'll attend {name} on {day}",
     sub: "Optional. It helps us organise the day.",
   },
-  delivered: "We look forward to seeing you on {date}, [TIME TO BE CONFIRMED], [VENUE TO BE CONFIRMED].",
+  delivered: {
+    soon: "We look forward to seeing you at {name} on {day}. We'll let you know the time and venue soon.",
+    known: "We look forward to seeing you at {name} on {day} at {time}: {place}.",
+  },
 };
 
-/** Testi con {date} e {day} già riempiti dalla costante. */
-export function eventCopy(lang: Lang): EventCopy {
+/** Testi pronti per la pagina: nome, giorno, ora e luogo già inseriti. */
+export function eventCopy(lang: Lang) {
   const c = { it, en }[lang];
-  const fillDates = (s: string) => s.replaceAll("{date}", eventDate(lang)).replaceAll("{day}", eventDay(lang));
+  const od = openDayCopy[lang];
+  const vars: Record<string, string> = { name: od.eyebrow, day: eventDay(lang), time: EVENT.time ?? "", place: EVENT.place ?? "" };
+  const fill = (s: string) => s.replace(/\{(\w+)\}/g, (_, k: string) => vars[k] ?? "");
+  const known = EVENT.time !== null && EVENT.place !== null;
   return {
-    section: { ...c.section, title: fillDates(c.section.title) },
-    form: { ...c.form, label: fillDates(c.form.label) },
-    delivered: fillDates(c.delivered),
+    /** Testata ricalcata dal primo Meet & Discover. */
+    head: { eyebrow: od.eyebrow, titleLines: [od.title, od.titleEm], lead: od.lead },
+    section: { ...c.section, note: fill(c.section.note) },
+    /** Righe della scheda: la data sempre, ora e luogo solo quando ci sono. */
+    facts: [
+      { label: c.section.facts.date, value: eventDate(lang) },
+      ...(EVENT.time !== null ? [{ label: c.section.facts.time, value: EVENT.time }] : []),
+      ...(EVENT.place !== null ? [{ label: c.section.facts.place, value: EVENT.place }] : []),
+    ],
+    /** La frase «a breve», finché manca anche solo uno dei due. */
+    soon: known ? null : c.section.soon,
+    form: { label: fill(c.form.label), sub: c.form.sub },
+    delivered: fill(known ? c.delivered.known : c.delivered.soon),
   };
 }
