@@ -238,7 +238,7 @@ export const en: Dict = {
   fees: {
     eyebrow: "Fees",
     title: "Transparent fees, from day one",
-    lead: "Tuition, registration and NSAF, with instalments and due dates: it's all in the 2027/28 fees and payments document, which you can download below.",
+    lead: "Three simple line items to understand — no surprises during the year.",
     labels: {
       nsaf: "NSAF",
       nsafNote: "one-time, at enrolment",
@@ -267,6 +267,7 @@ export const en: Dict = {
       note: "* Books and learning materials are not included. Cafeteria and school bus are optional services, with fees to be confirmed.",
     },
     notes: [
+      "Indicative amounts for the 2027/28 school year.",
       "* NSAF: New Student Admission Fee, paid once at enrolment. Fees exclude meals, bus and materials.",
     ],
   },

@@ -20,10 +20,16 @@ const ICONS: IconName[] = ["flower", "mortarboard"];
    Per rimetterlo basta portare questo valore a true. */
 const SHOW_SCHEDULE = false;
 
-/* Anche le schede con gli importi sono nascoste: la scuola vuole che i prezzi
-   si vedano solo scaricando il PDF (30/11/2026). I dati restano nel contenuto
-   ma non arrivano alla pagina. Per rimetterle basta portare questo a true. */
-const SHOW_PRICES = false;
+/* Le schede con gli importi: nascoste il 30/11/2026 (prezzi solo nel PDF),
+   tornano visibili il 2/12/2026 su richiesta del cliente, come prezzi
+   indicativi. Per nasconderle di nuovo basta portare questo a false. */
+const SHOW_PRICES = true;
+
+/* Il blocco «Scarica rette e pagamenti» con il suo modulo: tolto dalla pagina
+   il 2/12/2026 al posto delle schede. La rotta /api/price-download e il PDF
+   restano (una pagina aperta prima del rilascio può ancora inviare il modulo).
+   Record: docs/decisioni/2026-12-02-interessato-prezzi-evento.md */
+const SHOW_DOWNLOAD = false;
 
 /* Le rette su fondo Blu Lario: due schede di prezzo e, sotto, il piano delle
    cinque rate, che resta una tabella perché è un dato a due dimensioni. I
@@ -51,9 +57,11 @@ export function Fees({ lang, t }: { lang: Lang; t: Dict["fees"] }) {
         <p className={`rounded-[20px] border-l-4 border-l-gold-500 px-6 py-4 font-semibold text-heading shadow-float ${CARD}`}>{t.siblings}</p>
       </Reveal>
 
+      {SHOW_DOWNLOAD && (
       <Reveal className="mt-8">
         <FeesDownload lang={lang} />
       </Reveal>
+      )}
 
       {SHOW_SCHEDULE && (
       <Reveal className="mt-8">

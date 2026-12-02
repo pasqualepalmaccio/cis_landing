@@ -262,7 +262,7 @@ export const it = {
   fees: {
     eyebrow: "Costi",
     title: "Rette trasparenti, fin dall'inizio",
-    lead: "Retta, iscrizione e NSAF, con le rate e le scadenze: è tutto nel documento rette e pagamenti 2027/28, che scarichi qui sotto.",
+    lead: "Tre voci semplici da capire — nessuna sorpresa in corso d'anno.",
     labels: {
       nsaf: "NSAF",
       nsafNote: "una tantum, all'iscrizione",
@@ -291,6 +291,7 @@ export const it = {
       note: "* Libri e materiale didattico non sono inclusi. Mensa e scuolabus sono servizi facoltativi, con tariffa in definizione.",
     },
     notes: [
+      "Importi indicativi per l'anno scolastico 2027/28.",
       "* NSAF: New Student Admission Fee, versata una sola volta al momento dell'iscrizione. Rette escluse mensa, bus e materiali.",
     ],
   },
