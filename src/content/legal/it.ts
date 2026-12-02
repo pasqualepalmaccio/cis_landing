@@ -99,10 +99,11 @@ export const legalIt = {
               paragraphs: [
                 "Se compili il modulo trattiamo i tuoi dati di contatto (nome, cognome, email, telefono, città) e le informazioni sui tuoi figli che ci dai: anno di nascita, anno di ingresso, città in cui vivrete, paese della scuola attuale, lingue usate, interesse per il bus. Non chiediamo il nome dei bambini.",
                 "Li usiamo per ricontattarti, su tua richiesta, prima dell'iscrizione e per organizzare l'apertura della scuola in forma aggregata (art. 6.1.b GDPR). Il modulo non è un'iscrizione e non assegna un posto.",
+                "Se spunti la casella di partecipazione al Meet & Discover CIS, registriamo che intendi partecipare e usiamo i tuoi contatti per comunicarti orario e luogo e per organizzare la giornata (art. 6.1.b GDPR). Nel gestionale compare come un'etichetta sulla tua scheda.",
                 "Ti chiediamo di non scrivere informazioni sulla salute dei bambini. Se arrivano lo stesso, le cancelliamo.",
                 "Gli aggiornamenti via email li inviamo solo se li chiedi e confermi l'indirizzo dal link che ricevi (art. 6.1.a GDPR). Puoi disiscriverti da ogni email.",
                 "I dati restano nel nostro gestionale per 24 mesi e poi vengono cancellati. Il server del sito ne tiene una copia tecnica di sicurezza, che si cancella 30 giorni dopo che il gestionale ha confermato di averli registrati.",
-                "Nel gestionale li vedono solo segreteria e direzione.",
+                "Nel gestionale li vedono solo le persone autorizzate dalla scuola.",
               ],
             },
           ]
