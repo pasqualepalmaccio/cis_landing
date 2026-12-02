@@ -298,7 +298,7 @@ export const en: Dict = {
   interest: {
     eyebrow: "Pre-registration",
     title: "Secure a spot among the first families",
-    lead: "Pre-enrolment opens in autumn 2026. Fill in the form and we'll write to you before anyone else, with priority on the list.",
+    lead: "Pre-enrolment is open. Fill in the form and we'll write to you before anyone else, with priority on the list.",
     cta: "I'm interested",
     note: "It takes a few minutes and commits you to nothing. It isn't an enrolment.",
   },

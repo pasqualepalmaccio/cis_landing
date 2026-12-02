@@ -322,7 +322,7 @@ export const it = {
   interest: {
     eyebrow: "Pre-registrazione",
     title: "Assicurati un posto tra le prime famiglie",
-    lead: "Le pre-iscrizioni aprono in autunno 2026. Compila il modulo: ti scriviamo prima degli altri e hai la precedenza in lista.",
+    lead: "Le pre-iscrizioni sono aperte. Compila il modulo: ti scriviamo prima degli altri e hai la precedenza in lista.",
     cta: "Sono interessato",
     note: "Bastano pochi minuti e non ti impegna a nulla. Non è un'iscrizione.",
   },
