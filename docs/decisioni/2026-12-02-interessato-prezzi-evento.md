@@ -12,7 +12,7 @@ Rovescia la decisione del 30/11 (`2026-11-30-scarica-rette.md`, «prezzi solo ne
 
 ## Le quattro domande
 - **Può decidere di non fare qualcosa?** Sì: dopo il 16/12 la sezione e la casella non si mostrano più; con `EVENT.ENABLED` spento non si mostrano mai e il campo non parte.
-- **Fallisce in silenzio?** In un caso: landing nuova con CRM vecchio. La famiglia che spunta la casella riceve 202 («li stiamo registrando»), il tentativo resta `rejected` con il payload intero e il job lo segnala come «pre-registrazioni respinte dal CRM da controllare». Non si perde, ma aspetta una persona. Per questo l'ordine di rilascio sotto.
+- **Fallisce in silenzio?** In un caso: landing nuova con CRM vecchio. La famiglia che spunta la casella riceve 202 («li stiamo registrando»), il tentativo resta `rejected` con il payload intero e il job lo segnala come «pre-registrazioni respinte dal CRM da controllare» e non lo ritenta da solo. Non si perde, ma aspetta una persona che lo rimetta in coda (vedi «Ordine di rilascio»).
 - **Cosa resta registrato:** il tentativo nel database della landing contiene `eventAttendance` quando la casella è spuntata; nel CRM l'anagrafica prende l'etichetta `evento-2026-12-16`.
 - **Assunzioni:** il CRM accetta `eventAttendance: "2026-12-16"` (ramo `evento-16-dicembre` del CRM, commit 404756f, contratto confermato il 2/12). La 201 restituisce in più `eventAttendance`; la landing non lo legge. Stessa `idempotencyKey` con corpo diverso (campo aggiunto o tolto) dà 409: per questo il valore è fissato nel tentativo salvato e il job ritenta quel corpo identico.
 
@@ -22,18 +22,28 @@ Rovescia la decisione del 30/11 (`2026-11-30-scarica-rette.md`, «prezzi solo ne
 - **Inviti**: barra (desktop e pannello mobile), apertura della home, invito in fondo, chiusura del curricolo e il collegamento di ripiego della pagina Meet & Discover dicono «Sono interessato» / «I'm interested» e portano a `/[lang]/registrazione`. Non toccati: pulsanti di invio dei moduli e inviti early bird.
 - **Invito in fondo**: «Le pre-iscrizioni aprono in autunno 2026» era falso dal 6/11; ora «Le pre-iscrizioni sono aperte», il resto della frase è quello di prima parola per parola (commit a parte, si toglie da solo se il cliente non lo vuole).
 - **Evento** (`src/content/event.ts`): ricalca il primo Meet & Discover (decisione del titolare): nome, titolo su due righe e testo si leggono da `open-day.ts`, non sono copiati. Data, ora e luogo stanno solo in `EVENT`; ora e luogo sono `null` finché non sono confermati, e al loro posto la sezione dice «Orario e luogo saranno comunicati a breve.». Valorizzati, compaiono nella scheda e nella conferma senza toccare altro. Niente posti, niente «prenota»: non ci sono posti contati. Sezione in home subito dopo l'apertura (`components/sections/event.tsx`), con invito a `/[lang]/registrazione?evento=1`.
+- **Date accettate**: la landing accetta in `eventAttendance` tutte le date di `KNOWN_EVENT_DATES` (`event.ts`), specchio di `PREREG_EVENTS` del CRM, che non si accorcia mai: al prossimo cambio di data una pagina aperta prima del rilascio non prende 422. `EVENT.date` deve farne parte, altrimenti non compila.
 - **Casella** nel modulo, «Partecipo al Meet & Discover CIS del 16 dicembre»: facoltativa, non spuntata di suo, spuntata se si arriva con `?evento=1` (letto nel browser, la pagina è statica). Il campo `eventAttendance` parte **solo se spuntata**: non spuntata, il corpo verso il CRM è identico a prima (nessun campo, nemmeno `false`), quindi impronta e contratto non cambiano. La conferma aggiunge «Ti aspettiamo al Meet & Discover CIS del 16 dicembre. Orario e luogo te li comunicheremo a breve.» solo con 201; con 202 resta il messaggio di sempre. Il `Lead` di Meta non cambia.
 - **Dopo il 16/12**: home e registrazione sono statiche e si valutano al build. Senza un rilascio la sezione e la casella restano nell'HTML, ma il browser le nasconde da sole dalla mezzanotte del 17 (ora di Roma) all'idratazione. Il primo rilascio successivo le toglie anche dall'HTML. La rotta continua ad accettare il campo: una pagina aperta prima può ancora mandarlo, e il CRM lo conosce.
 
 ## Ordine di rilascio
 1. Prima il CRM con `eventAttendance` in `PREREG_EVENTS`.
 2. Poi la landing.
-Se si sbaglia l'ordine: chi non spunta la casella non rischia niente (corpo identico); chi la spunta finisce `rejected` e va inserito a mano. Per tornare indietro senza rilascio del CRM: `EVENT.ENABLED = false` e rilascio della landing.
+Se si sbaglia l'ordine: chi non spunta la casella non rischia niente (corpo identico); chi la spunta finisce `rejected`. Quei tentativi **non si inseriscono a mano**: dopo aver aggiornato il CRM si rimettono in coda e li consegna il job, con la loro chiave e senza doppioni.
+
+```sql
+update preregistration_attempts set status = 'failed', next_attempt_at = now()
+where kind = 'preregistration' and status = 'rejected' and payload ? 'eventAttendance';
+```
+
+Poi `POST /api/pre-registration/retry` (o si aspetta il giro del job). L'inserimento a mano creerebbe un doppione nel CRM e lascerebbe acceso l'allarme dei respinti. Recupero provato in locale dal revisore il 2/12: `delivered` con l'etichetta, nessun doppione.
+Per tornare indietro senza rilascio del CRM: `EVENT.ENABLED = false` e rilascio della landing.
 
 ## Rischi aperti
 - **Prezzi «indicativi» e termini early bird**: i termini (`early-bird-terms.ts`) parlano di «griglia delle rette pubblicata» che il listino congelato mantiene. Il sito ora la chiama indicativa. Da far valutare alla scuola; i termini non si toccano senza di lei.
 - **Informativa**: la sezione sulla pre-registrazione elenca i dati trattati e non cita la partecipazione all'evento. Da aggiornare (con `POLICY_UPDATED`) prima o insieme al rilascio.
 - **Pagina early bird**: usa lo stesso corpo della home, quindi anche lì tornano le schede dei prezzi e sparisce il pulsante del PDF. La scheda dello sconto del 50% non mostra più il totale di NSAF e iscrizione dal 30/11.
+- **Dopo la mezzanotte del 16 a modulo aperto**: chi sta compilando con la casella spuntata la vede sparire al primo ridisegno del modulo (per esempio al primo carattere scritto), e l'invio parte senza il campo. Nessuna perdita: la pre-registrazione arriva, l'evento è passato. Lasciato così (rilievo 4 della revisione).
 - **Senza JavaScript** la sezione resta visibile dopo il 16/12 fino al rilascio successivo (il modulo senza JavaScript non si invia comunque).
 - **Promessa «hai la precedenza in lista»** (invito in fondo, già presente prima): la pagina /registrazione dice che la pre-registrazione «non garantisce un posto». Le due frasi convivono da prima di questo lavoro.
 - **Due strade per lo stesso evento**: se il Meet & Discover del 16 è anche un evento nel modulo eventi del CRM, una famiglia può iscriversi da /meet-and-discover e dire «partecipo» dalla pre-registrazione: due registrazioni diverse. Da chiarire con il cliente.
