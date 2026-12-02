@@ -8,6 +8,7 @@ import { PageHead } from "@/components/layout/page-head";
 import { Reveal } from "@/components/motion/reveal";
 import { isLang } from "@/content";
 import { EARLY_BIRD_PATH, earlyBirdCopy, earlyBirdOnSite } from "@/content/early-bird";
+import { eventCopy, eventOnSite } from "@/content/event";
 import { registrationCopy } from "@/content/registration";
 import { earlyBirdVars } from "@/lib/early-bird/vars";
 import { pageMetadata } from "@/lib/metadata";
@@ -23,6 +24,9 @@ export default async function RegistrationPage({ params }: PageProps<"/[lang]/re
   const { lang } = await params;
   if (!isLang(lang)) notFound();
   const t = registrationCopy[lang];
+  /* La casella dell'evento del 16/12: si valuta al build come l'early bird;
+     dopo la data il browser la nasconde da solo (record 2026-12-02). */
+  const ev = eventOnSite() ? eventCopy(lang) : null;
 
   return (
     <>
@@ -47,7 +51,7 @@ export default async function RegistrationPage({ params }: PageProps<"/[lang]/re
           </ul>
           <p className="mt-5 border-t border-line pt-5 text-sm italic text-mist">{t.why.caveat}</p>
         </Reveal>
-        <RegistrationForm lang={lang} t={t} />
+        <RegistrationForm lang={lang} t={t} event={ev ? { ...ev.form, delivered: ev.delivered } : null} />
       </Container>
     </>
   );

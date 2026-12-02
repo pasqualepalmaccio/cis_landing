@@ -2,22 +2,35 @@
 
 import { AnimatePresence } from "motion/react";
 import Link from "next/link";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 
 import type { Lang } from "@/content";
+import { EVENT_QUERY } from "@/content/event";
 import { BUS, COUNTRIES, LANG_LEVELS, MAX_CHILDREN, MESSAGE_MAX, SUBMISSION_ENABLED, type RegistrationCopy } from "@/content/registration";
 
+import { useEventStillOpen } from "../event/event-gate";
 import { ChildBlock } from "./child-block";
 import { control, Field, FormSection, optionsOf } from "./field";
 import { Select } from "./select";
 import { SubmitResult } from "./submit-result";
 import { useSubmit } from "./use-submit";
 
-export function RegistrationForm({ lang, t }: { lang: Lang; t: RegistrationCopy }) {
+/** Testi della casella dell'evento, già con la data; null se l'evento non è
+ *  proposto (interruttore spento o data passata al build). */
+export type EventField = { label: string; sub: string; delivered: string };
+
+const noop = () => () => {};
+/** Si arriva dalla sezione evento della home (?evento=1): la casella parte
+ *  spuntata. Letto solo nel browser: la pagina è statica. */
+const fromEventLink = () => new URLSearchParams(window.location.search).get(EVENT_QUERY) === "1";
+
+export function RegistrationForm({ lang, t, event = null }: { lang: Lang; t: RegistrationCopy; event?: EventField | null }) {
   const [children, setChildren] = useState(1);
   const [prefix, setPrefix] = useState("IT");
   const [messageLength, setMessageLength] = useState(0);
-  const { state, ready, onSubmit } = useSubmit(lang);
+  const { state, ready, onSubmit, withEvent } = useSubmit(lang);
+  const eventOpen = useEventStillOpen();
+  const preChecked = useSyncExternalStore(noop, fromEventLink, () => false);
 
   return (
     /* method="post": i dati non finiscono mai nell'indirizzo della pagina (e
@@ -142,6 +155,18 @@ export function RegistrationForm({ lang, t }: { lang: Lang; t: RegistrationCopy 
       </FormSection>
 
       <div className="space-y-6 border-t border-line pt-12">
+        {/* Casella dell'evento: facoltativa, non spuntata di suo; spuntata se si
+            arriva dalla sezione evento (la chiave la rimonta quando il browser
+            legge l'indirizzo). Solo spuntata manda il campo al CRM. */}
+        {event && eventOpen && (
+          <label className="flex cursor-pointer items-start gap-4 rounded-2xl border border-line p-5 transition-colors hover:border-gold-500/60 has-[:checked]:border-gold-500">
+            <input key={preChecked ? "pre" : "off"} type="checkbox" name="event_attendance" defaultChecked={preChecked} className="mt-1 size-5 shrink-0 accent-gold-500" />
+            <span className="text-sm leading-relaxed text-mist">
+              <span className="block font-semibold text-cream">{event.label}</span>
+              {event.sub}
+            </span>
+          </label>
+        )}
         <label className="flex cursor-pointer items-start gap-4 rounded-2xl border border-line p-5 transition-colors hover:border-gold-500/60">
           <input type="checkbox" name="updates_consent" className="mt-1 size-5 shrink-0 accent-gold-500" />
           <span className="text-sm leading-relaxed text-mist">{t.updates}</span>
@@ -168,7 +193,7 @@ export function RegistrationForm({ lang, t }: { lang: Lang; t: RegistrationCopy 
           </div>
         )}
 
-        <SubmitResult state={state} t={t.result} />
+        <SubmitResult state={state} t={t.result} extra={withEvent && event ? event.delivered : undefined} />
         {SUBMISSION_ENABLED && (
           <noscript>
             <p className="text-sm text-cream/90">

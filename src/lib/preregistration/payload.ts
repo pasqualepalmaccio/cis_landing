@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+import { EVENT } from "@/content/event";
 import { COUNTRIES, EXTRA_LANGS, LANG_LEVELS, BUS, ENTRY_YEARS, USAGE, MAX_CHILDREN, MESSAGE_MAX } from "@/content/registration";
 
 /* Ciò che il modulo manda al server della landing. È lo specchio stretto del
@@ -43,6 +44,11 @@ export const formPayload = z.strictObject({
   message: z.string().trim().max(MESSAGE_MAX).nullable().optional(),
   children: z.array(childPayload).min(1).max(MAX_CHILDREN),
   wantsUpdates: z.boolean(),
+  /** Casella «partecipo all'evento del 16 dicembre» (2/12/2026): c'è SOLO se
+   *  spuntata, con la data dell'evento. Non spuntata, il campo non c'è (nemmeno
+   *  false), così il corpo per il CRM resta identico a prima. Il CRM deve già
+   *  conoscerlo (PREREG_EVENTS): prima il CRM, poi la landing. */
+  eventAttendance: z.enum([EVENT.date]).optional(),
   /** Campo esca: un umano non lo vede e non lo compila. Marca, non scarta. */
   website: z.string().max(200).optional(),
 });
@@ -89,6 +95,7 @@ export function payloadFromForm(fd: FormData, lang: "it" | "en"): unknown {
     message: str(fd, "message"),
     children,
     wantsUpdates: fd.get("updates_consent") === "on",
+    ...(fd.get("event_attendance") === "on" ? { eventAttendance: EVENT.date } : {}),
     website: str(fd, "website") ?? undefined,
   };
 }

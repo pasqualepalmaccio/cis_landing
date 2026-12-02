@@ -49,6 +49,8 @@ export async function POST(request: Request) {
     message: form.message ?? null,
     children: form.children,
     suspicious: false,
+    // Solo se spuntata: senza casella il corpo resta identico a prima del 2/12/2026.
+    ...(form.eventAttendance ? { eventAttendance: form.eventAttendance } : {}),
     ...(form.wantsUpdates
       ? {
           marketingConsent: {

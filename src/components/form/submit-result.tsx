@@ -4,7 +4,9 @@ import type { SubmitState } from "./use-submit";
 
 /* L'esito dell'invio, sempre con il contatto alternativo: anche un esito
    positivo può lasciare un dubbio, e il genitore deve sapere a chi scrivere. */
-export function SubmitResult({ state, t }: { state: SubmitState; t: RegistrationCopy["result"] }) {
+/* `extra`: una riga in più SOLO con l'esito registrato (201), ad esempio
+   «Ti aspettiamo il 16 dicembre…». Con 202 resta il messaggio di sempre. */
+export function SubmitResult({ state, t, extra }: { state: SubmitState; t: RegistrationCopy["result"]; extra?: string }) {
   if (state === "idle" || state === "sending") return null;
   const good = state === "delivered" || state === "queued";
   const [title, body] = {
@@ -23,6 +25,7 @@ export function SubmitResult({ state, t }: { state: SubmitState; t: Registration
         </a>
         .
       </p>
+      {state === "delivered" && extra ? <p className="mt-2 font-semibold text-cream/90">{extra}</p> : null}
     </div>
   );
 }
