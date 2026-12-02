@@ -14,12 +14,23 @@ import { openDayCopy } from "./open-day";
    I testi ricalcano il primo Meet & Discover (decisione del titolare): nome,
    titolo e testo si leggono da open-day.ts, non sono copiati qui. La data, l'ora
    e il luogo stanno solo qui sotto. */
-export const EVENT = {
+/** Tutte le date di evento che la landing accetta in `eventAttendance`. È lo
+ *  specchio di PREREG_EVENTS del CRM e, come quello, NON si accorcia mai: un
+ *  evento passato resta qui. Una pagina aperta prima di un rilascio (o servita
+ *  da una cache) può ancora mandare la data vecchia, e un 422 della landing non
+ *  salverebbe nemmeno il tentativo. Per un evento nuovo: prima la data in
+ *  PREREG_EVENTS del CRM, poi qui in fondo, poi EVENT.date. */
+export const KNOWN_EVENT_DATES = ["2026-12-16"] as const;
+export type KnownEventDate = (typeof KNOWN_EVENT_DATES)[number];
+
+type EventConfig = { ENABLED: boolean; date: KnownEventDate; until: string; time: string | null; place: string | null };
+
+export const EVENT: EventConfig = {
   /** Interruttore unico: spento, spariscono insieme la sezione in home e la
    *  casella nel modulo, e il modulo non manda più il campo al CRM. */
   ENABLED: true,
-  /** Il valore che arriva al CRM (`eventAttendance`): deve essere fra quelli
-   *  che il CRM conosce (PREREG_EVENTS), altrimenti risponde 422. */
+  /** Il valore che la casella manda al CRM (`eventAttendance`): deve essere in
+   *  KNOWN_EVENT_DATES, altrimenti non compila. */
   date: "2026-12-16",
   /** Fino a quando si propone: tutta la giornata dell'evento, ora di Roma. */
   until: "2026-12-16T23:59:59+01:00",
@@ -27,8 +38,8 @@ export const EVENT = {
    *  e la conferma dicono che saranno comunicati a breve. Quando arrivano si
    *  scrivono qui, per esempio "09:30" e "Itaka lounge, Via Montecchio Nord 21,
    *  Colico", e compaiono da soli. */
-  time: null as string | null,
-  place: null as string | null,
+  time: null,
+  place: null,
 };
 
 /** Il parametro dell'indirizzo con cui la sezione evento apre il modulo con
