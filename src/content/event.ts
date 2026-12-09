@@ -34,12 +34,11 @@ export const EVENT: EventConfig = {
   date: "2026-12-16",
   /** Fino a quando si propone: tutta la giornata dell'evento, ora di Roma. */
   until: "2026-12-16T23:59:59+01:00",
-  /** Ora e luogo non ancora confermati (2/12/2026): finché sono null la sezione
-   *  e la conferma dicono che saranno comunicati a breve. Quando arrivano si
-   *  scrivono qui, per esempio "09:30" e "Itaka lounge, Via Montecchio Nord 21,
-   *  Colico", e compaiono da soli. */
-  time: null,
-  place: null,
+  /** Ora e luogo comunicati dalla scuola il 9/12/2026 («16 dicembre 18:00
+   *  Auditorium di Colico»). Con null la sezione e la conferma dicono che
+   *  saranno comunicati a breve. */
+  time: "18:00",
+  place: "Auditorium di Colico",
 };
 
 /** Il parametro dell'indirizzo con cui la sezione evento apre il modulo con
