@@ -35,10 +35,10 @@ export const EVENT: EventConfig = {
   /** Fino a quando si propone: tutta la giornata dell'evento, ora di Roma. */
   until: "2026-12-16T23:59:59+01:00",
   /** Ora e luogo comunicati dalla scuola il 9/12/2026 («16 dicembre 18:00
-   *  Auditorium di Colico»). Con null la sezione e la conferma dicono che
+   *  Auditorium di Colico»; indirizzo dato dall'agenzia il 9/12). Con null la sezione e la conferma dicono che
    *  saranno comunicati a breve. */
   time: "18:00",
-  place: "Auditorium di Colico",
+  place: "Auditorium Michele Ghisla, Via alle Torri 13, Colico",
 };
 
 /** Il parametro dell'indirizzo con cui la sezione evento apre il modulo con
