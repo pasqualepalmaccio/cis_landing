@@ -28,7 +28,7 @@ type EventConfig = { ENABLED: boolean; date: KnownEventDate; until: string; time
 export const EVENT: EventConfig = {
   /** Interruttore unico: spento, spariscono insieme la sezione in home e la
    *  casella nel modulo, e il modulo non manda più il campo al CRM. */
-  ENABLED: true,
+  ENABLED: false,
   /** Il valore che la casella manda al CRM (`eventAttendance`): deve essere in
    *  KNOWN_EVENT_DATES, altrimenti non compila. */
   date: "2026-12-16",
