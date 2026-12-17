@@ -133,10 +133,9 @@ assunzioni:
     se_falsa: "graduatoria contestabile senza prova (R3)"
   - id: L19
     categoria: tempo
-    assunzione: La scadenza è 2026-12-14T23:59:59+01:00; il conto alla rovescia usa l'ora del dispositivo e informa soltanto, non decide.
-    stato: verificata
-    verificata_il: 2026-11-16 (conversione in locale)
-    esito_osservato: "22:59:59Z = 23:59:59 CET"
+    assunzione: La scadenza è 2027-01-15T23:59:59+01:00 (prima 2026-12-14); il conto alla rovescia usa l'ora del dispositivo e informa soltanto. Dal 17/12 decide il server, a ogni richiesta, nella pagina e nella rotta d'invio.
+    stato: da_verificare
+    come_verificare: "dopo il rilascio: pagina e rotta a offerta spenta, e di nuovo il 16/01/2027"
   - id: L20
     categoria: unicita-ordine
     assunzione: Un invio early bird produce una sola prenotazione anche con doppio clic o nuovo invio dopo un timeout.

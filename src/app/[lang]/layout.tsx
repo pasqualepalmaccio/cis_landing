@@ -10,6 +10,7 @@ import { ScrollProgress } from "@/components/motion/scroll-progress";
 import { getDict, isLang, LANGS } from "@/content";
 import { TRACKING_ENABLED } from "@/lib/consent/config";
 import { SITE_URL } from "@/lib/metadata";
+import { SITE_TEST, SITE_TEST_NOTE } from "@/lib/site-test";
 
 import "../globals.css";
 
@@ -56,6 +57,7 @@ export default async function LangLayout({ children, params }: LayoutProps<"/[la
         <SiteNav lang={lang} t={t.nav} />
         <main className="overflow-x-clip">{children}</main>
         <SiteFooter lang={lang} t={t.footer} legal={t.legal} ica={t.ica.disclaimer} />
+        {SITE_TEST ? <p role="note" className="fixed inset-x-0 bottom-0 z-[60] bg-gold-500 px-4 py-2 text-center text-sm font-semibold text-navy-900">{SITE_TEST_NOTE[lang]}</p> : null}
         {TRACKING_ENABLED && (
           <>
             <ConsentBanner lang={lang} t={t.consent} />

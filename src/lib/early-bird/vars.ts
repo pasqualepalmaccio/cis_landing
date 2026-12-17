@@ -8,13 +8,23 @@ import { euro } from "@/lib/format";
 export const earlyBirdVars = (lang: Lang) => ({
   prebooking: euro(EARLY_BIRD.prebooking, lang),
   places: EARLY_BIRD.places,
+  afterSchoolValue: euro(EARLY_BIRD.afterSchoolValue, lang),
+  afterSchoolHour: euro(EARLY_BIRD.afterSchoolHour, lang),
 });
 
-/** Per i soli termini contrattuali, che restano invariati: NSAF + iscrizione
- *  vengono dalle rette, se cambia il listino cambia qui. */
+/** Per i soli termini contrattuali, che citano il listino (punti 1 e 7): gli
+ *  importi vengono dalle rette, se cambia il listino cambiano qui e va alzata
+ *  TERMS_VERSION. */
 export const termsVars = (lang: Lang) => {
-  const tier = getDict(lang).fees.tiers[0]!;
-  return { ...earlyBirdVars(lang), combined: euro(tier.nsaf + tier.registration, lang) };
+  const [low, high] = getDict(lang).fees.tiers;
+  return {
+    ...earlyBirdVars(lang),
+    nsaf: euro(low!.nsaf, lang),
+    registration: euro(low!.registration, lang),
+    combined: euro(low!.nsaf + low!.registration, lang),
+    tuitionLow: euro(low!.tuition, lang),
+    tuitionHigh: euro(high!.tuition, lang),
+  };
 };
 export type EarlyBirdVars = ReturnType<typeof earlyBirdVars>;
 

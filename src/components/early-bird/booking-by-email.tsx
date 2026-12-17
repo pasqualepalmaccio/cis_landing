@@ -8,11 +8,11 @@ import { SectionHead } from "../section-head";
    della pagina arrivano qui. L'indirizzo è scritto per esteso, non solo
    dentro il collegamento: chi non ha un programma di posta configurato
    cliccando non vede succedere nulla, e deve poterlo copiare. */
-export function BookingByEmail({ t }: { t: EarlyBirdCopy["book"] }) {
+export function BookingByEmail({ t, eyebrow }: { t: EarlyBirdCopy["book"]; eyebrow: string }) {
   const mailto = `mailto:info@cis-colico.com?subject=${encodeURIComponent(t.subject)}&body=${encodeURIComponent(t.body)}`;
   return (
     <Section id={BOOKING_ANCHOR.slice(1)} tone="navy">
-      <SectionHead eyebrow="Early bird" title={t.title} lead={t.lead} />
+      <SectionHead eyebrow={eyebrow} title={t.title} lead={t.lead} />
       <div className="flex flex-col items-start gap-4">
         <p className="select-all font-display text-[clamp(1.6rem,4vw,2.6rem)] font-semibold text-gold-300">info@cis-colico.com</p>
         {/* Una mail, non un collegamento interno: per questo <a> e non ButtonLink. */}

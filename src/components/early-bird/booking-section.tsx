@@ -1,7 +1,10 @@
 import type { Lang } from "@/content";
 import { earlyBirdFormCopy } from "@/content/early-bird-form";
 import type { FormSwitch } from "@/lib/early-bird/switch";
+import { earlyBirdCopy } from "@/content/early-bird";
+import { TERMS_VERSION } from "@/content/early-bird-terms";
 import { filledTerms } from "@/lib/early-bird/terms";
+import { earlyBirdVars, fillVars } from "@/lib/early-bird/vars";
 
 import { Section } from "../layout/section";
 import { SectionHead } from "../section-head";
@@ -15,10 +18,11 @@ export function BookingSection({ lang, form }: { lang: Lang; form: FormSwitch })
   const terms = filledTerms(lang);
   return (
     <Section id="prenota" tone="navy">
-      <SectionHead eyebrow="Early bird" title={t.title} lead={t.lead} />
+      <SectionHead eyebrow={earlyBirdCopy[lang].eyebrow} title={t.title} lead={fillVars(t.lead, earlyBirdVars(lang))} />
       <BookingForm
         lang={lang}
         t={t}
+        termsVersion={TERMS_VERSION}
         preview={form.preview}
         terms={
           <details className="rounded-2xl border border-line p-5 text-sm">

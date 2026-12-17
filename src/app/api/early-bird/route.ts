@@ -1,8 +1,9 @@
 import { TERMS_VERSION } from "@/content/early-bird-terms";
 import { POLICY_UPDATED } from "@/content/legal/owner";
+import { WHATSAPP_TEXT_VERSION } from "@/content/early-bird-form";
 import { UPDATES_TEXT_VERSION } from "@/content/registration";
 import { db, recheckSchema } from "@/lib/db";
-import { earlyBirdForm } from "@/lib/early-bird/payload";
+import { contactOnly, earlyBirdForm, withoutBirthDates } from "@/lib/early-bird/payload";
 import { earlyBirdFormSwitch } from "@/lib/early-bird/switch";
 import { termsHash } from "@/lib/early-bird/terms";
 import { ipHash } from "@/lib/ip";
@@ -17,7 +18,9 @@ import { sendEarlyBird } from "@/lib/preregistration/crm";
       timeout restituisce l'esito già noto, non crea una seconda prenotazione;
    3. al visitatore si dice solo ciò che è vero: «registrata» (con la causale
       data dal CRM), «ricevuta, la stiamo registrando», o un errore con la mail
-      della scuola. Mai «posto prenotato»: il posto lo dà il bonifico. */
+      della scuola. Mai «posto prenotato»: il posto lo dà il bonifico;
+   4. a offerta chiusa (record 2026-12-17) risponde 403, ma il recapito di chi
+      aveva la pagina aperta si salva come «invalid» e apre l'allarme. */
 
 export const dynamic = "force-dynamic";
 
@@ -59,8 +62,6 @@ async function database() {
 }
 
 export async function POST(request: Request) {
-  if (!earlyBirdFormSwitch().enabled) return Response.json({ result: "disabled" }, { status: 403 });
-
   const raw = await request.text();
   if (raw.length > 30_000) return Response.json({ result: "invalid" }, { status: 413 });
   const json = parseJson(raw);
@@ -76,6 +77,22 @@ export async function POST(request: Request) {
     if (seen && seen.status !== "invalid") return Response.json({ result: "queued" }, { status: 202 });
   }
 
+  if (!earlyBirdFormSwitch().enabled) {
+    const contact = contactOnly(json.value);
+    if (sql && contact) {
+      try {
+        await sql`
+          insert into preregistration_attempts (id, kind, status, last_error, payload)
+          values (${key ?? crypto.randomUUID()}, 'early-bird', 'invalid', 'offerta chiusa al momento dell''invio', ${sql.json(contact as never)})
+          on conflict (id) do nothing`;
+      } catch (error) {
+        recheckSchema();
+        console.error(`[early-bird] invio a offerta chiusa non salvato: ${String(error)}`);
+      }
+    }
+    return Response.json({ result: "closed" }, { status: 403 });
+  }
+
   if (!parsed.success) {
     const fields = parsed.error.issues.map((i) => i.path.join("."));
     // Si salva tutto, campi in errore compresi: la segreteria può ricontattare.
@@ -83,7 +100,7 @@ export async function POST(request: Request) {
       try {
         await sql`
           insert into preregistration_attempts (id, kind, status, last_error, payload)
-          values (${key ?? crypto.randomUUID()}, 'early-bird', 'invalid', ${fields.join(", ").slice(0, 500)}, ${sql.json(json.value as never)})
+          values (${key ?? crypto.randomUUID()}, 'early-bird', 'invalid', ${fields.join(", ").slice(0, 500)}, ${sql.json(withoutBirthDates(json.value) as never)})
           on conflict (id) do update set last_error = excluded.last_error, payload = excluded.payload`;
       } catch (error) {
         recheckSchema();
@@ -115,6 +132,7 @@ export async function POST(request: Request) {
     evidence,
     suspicious: false,
     ...(form.wantsUpdates ? { marketingConsent: { source: "landing-early-bird", textVersion: UPDATES_TEXT_VERSION, evidence: { ...evidence, at: submittedAt } } } : {}),
+    ...(form.wantsWhatsapp ? { whatsappConsent: { source: "landing-early-bird", textVersion: WHATSAPP_TEXT_VERSION, evidence: { ...evidence, at: submittedAt } } } : {}),
   };
 
   // 1 · Registro del tentativo PRIMA del CRM. L'antispam marca e non scarta.

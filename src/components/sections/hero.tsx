@@ -27,7 +27,7 @@ export function Hero({ lang, t, ica, ctaHref, top }: { lang: Lang; t: Dict["hero
   const fade = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
 
   return (
-    <section ref={ref} className={`tone-navy relative isolate flex min-h-[94svh] items-end overflow-hidden bg-navy-950 pb-14 sm:min-h-[100svh] sm:pb-20 ${top ? "pt-52 sm:pt-44" : "pt-32"}`}>
+    <section ref={ref} className={`tone-navy relative isolate flex min-h-[94svh] items-end overflow-hidden bg-navy-950 pb-14 sm:min-h-[100svh] sm:pb-20 ${top ? "pt-48 sm:pt-44" : "pt-32"}`}>
       {/* Fotografia: entra da un'apertura che si allarga, poi scorre più lenta della pagina. */}
       <motion.div
         className="absolute inset-0 -z-20"
@@ -80,11 +80,11 @@ export function Hero({ lang, t, ica, ctaHref, top }: { lang: Lang; t: Dict["hero
             <span>{t.eyebrow}</span>
           </motion.p>
 
-          <h1 className="mt-7 font-display text-[clamp(2.3rem,5.2vw,4.6rem)] font-semibold leading-[1.05] tracking-[-0.015em] text-white [text-shadow:0_2px_30px_color-mix(in_oklab,var(--color-navy-950)_60%,transparent)]">
+          <h1 className="mt-5 sm:mt-7 font-display text-[clamp(2.3rem,5.2vw,4.6rem)] font-semibold leading-[1.05] tracking-[-0.015em] text-white [text-shadow:0_2px_30px_color-mix(in_oklab,var(--color-navy-950)_60%,transparent)]">
             <SplitWords lines={t.titleLines} immediate delay={0.7} lineClassName="[&:nth-child(3)]:italic [&:nth-child(3)]:text-gold-300" />
           </h1>
 
-          <div className="mt-10 grid items-end gap-10 lg:grid-cols-[1fr_auto]">
+          <div className="mt-6 grid items-end gap-10 sm:mt-10 lg:grid-cols-[1fr_auto]">
             <div>
               <motion.p
                 initial={reduce ? false : { opacity: 0, y: 20 }}
@@ -99,7 +99,7 @@ export function Hero({ lang, t, ica, ctaHref, top }: { lang: Lang; t: Dict["hero
                 initial={reduce ? false : { opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 1, delay: 1.7, ease }}
-                className="mt-8 flex flex-wrap items-center gap-4"
+                className="mt-6 flex flex-wrap items-center gap-4 sm:mt-8"
               >
                 <Magnetic>
                   <ButtonLink href={ctaHref ?? `/${lang}/registrazione`} arrow>
@@ -149,7 +149,7 @@ export function Hero({ lang, t, ica, ctaHref, top }: { lang: Lang; t: Dict["hero
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 2.4 }}
-        className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 font-label text-[10px] uppercase tracking-[0.3em] text-white/65 md:flex"
+        className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 font-label text-[10px] uppercase tracking-[0.3em] text-white/65 lg:flex"
       >
         {t.scroll}
         <span className="relative h-12 w-px overflow-hidden bg-line">

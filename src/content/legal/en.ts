@@ -2,6 +2,8 @@ import { TRACKING_ENABLED, DECLARED } from "@/lib/consent/config";
 
 import { SUBMISSION_ENABLED } from "../registration";
 import type { LegalDict, Section } from "./it";
+import { SITE_TEST } from "@/lib/site-test";
+import { OPEN_DAY_GIFT_PRIVACY_APPROVED_ON, openDayGiftPrivacy } from "./open-day-gift";
 import { OWNER, POLICY_UPDATED } from "./owner";
 
 /* English privacy and cookie policy: same structure as the Italian one, which
@@ -69,6 +71,7 @@ export const legalEn: LegalDict = {
           "In the management system only the school office and management can see it.",
         ],
       },
+      ...when(SITE_TEST || OPEN_DAY_GIFT_PRIVACY_APPROVED_ON !== null, openDayGiftPrivacy.en),
       {
         title: "Checking in at events",
         paragraphs: [

@@ -17,7 +17,7 @@ export const YEAR_GROUPS: {
   { stage: "EYFS", year: "Reception", age: 4, italy: { it: "Infanzia, 2° anno", en: "Infanzia, 2nd year" }, status: "open" },
   { stage: "KS1", year: "Year 1", age: 5, italy: { it: "Infanzia, 3° anno", en: "Infanzia, 3rd year" }, status: "open" },
   { stage: "KS1", year: "Year 2", age: 6, italy: { it: "1ª primaria", en: "Primaria, 1st year" }, status: "open" },
-  { stage: "KS2", year: "Year 3", age: 7, italy: { it: "2ª primaria", en: "Primaria, 2nd year" }, status: "open" },
+  { stage: "KS2", year: "Year 3", age: 7, italy: { it: "2ª primaria", en: "Primaria, 2nd year" }, status: "gradual" },
   { stage: "KS2", year: "Year 4", age: 8, italy: { it: "3ª primaria", en: "Primaria, 3rd year" }, status: "gradual" },
   { stage: "KS2", year: "Year 5", age: 9, italy: { it: "4ª primaria", en: "Primaria, 4th year" }, status: "gradual" },
   { stage: "KS2", year: "Year 6", age: 10, italy: { it: "5ª primaria", en: "Primaria, 5th year" }, status: "gradual" },

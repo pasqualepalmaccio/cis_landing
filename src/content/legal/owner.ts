@@ -1,3 +1,5 @@
+import { OPEN_DAY_GIFT_PRIVACY_APPROVED_ON } from "./open-day-gift";
+
 /* Titolare del trattamento: compare in privacy e cookie policy. Finché un campo
    obbligatorio è vuoto le policy mostrano «da completare» e nessun tag parte
    (TRACKING_ENABLED in src/lib/consent/config.ts). */
@@ -14,5 +16,6 @@ export const OWNER = {
 
 export const OWNER_READY = Boolean(OWNER.name && OWNER.address && OWNER.vatNumber && OWNER.privacyEmail);
 
-/** Data dell'ultima revisione dei testi delle policy. */
-export const POLICY_UPDATED = "2026-12-10";
+/** Data dell'ultima revisione dei testi delle policy: la più recente fra
+ *  quella dei testi qui accanto e l'approvazione dell'integrazione. */
+export const POLICY_UPDATED = ["2026-12-10", OPEN_DAY_GIFT_PRIVACY_APPROVED_ON ?? ""].sort().at(-1)!;

@@ -65,7 +65,7 @@ export const it = {
       {
         title: "Per i genitori",
         items: [
-          "Doposcuola fino alle 17:30–18:00 con sport, gioco all'aperto e laboratori *(incluso nella retta)*",
+          "Doposcuola fino alle 18:30 con sport, gioco all'aperto e laboratori *(incluso nella retta)*",
           "Giornate «Un genitore in classe»: passate una mattina a scuola con vostro figlio",
           "Navette dedicate su tutto l'Alto Lago",
         ],
@@ -111,7 +111,7 @@ export const it = {
       born: "set {from} – ago {to}",
       status: { open: "Aperta", gradual: "Gradualmente", later: "Più avanti" },
       legend: "EYFS = Early Years Foundation Stage · KS = Key Stage. Età nell'anno scolastico 2027/28. Le classi italiane seguono l'anno solare, quindi l'equivalenza è approssimativa.",
-      opening: "All'apertura, a settembre 2027, ci sono le classi dalla Nursery alla Year 3 (3–8 anni). Le altre aprono un po' alla volta.",
+      opening: "All'apertura, a settembre 2027, ci sono le classi dalla Nursery alla Year 2 (3–7 anni). Le altre aprono un po' alla volta.",
       note: "**Da sapere:** se le iscrizioni bastano, a settembre 2027 possiamo aprire anche le classi fino alla Year 5 (10 anni), con un programma estivo di preparazione all'inglese per i nuovi alunni.",
     },
     /* Le equivalenze riguardano il sistema scolastico italiano: nella versione
@@ -211,7 +211,7 @@ export const it = {
         { value: "175", label: "giorni di scuola" },
         { value: "5 settimane", label: "di pause durante l'anno" },
         { value: "11,5 settimane", label: "di estate, contro le 14 delle scuole italiane" },
-        { value: "8:30–15:30", label: "la giornata scolastica, con il doposcuola incluso fino alle 17:30–18:00" },
+        { value: "8:30–15:30", label: "la giornata scolastica, con il doposcuola incluso fino alle 18:30" },
       ],
       note: "Natale in linea con le scuole italiane. Chiuso anche l'8 dicembre, il Lunedì dell'Angelo e il 2 giugno. Campus facoltativi in estate e durante le pause.",
     },
@@ -315,7 +315,7 @@ export const it = {
       },
       { when: "20 gennaio 2027", title: "Conferma dell'apertura, in base alle iscrizioni", body: "È il giorno in cui decidiamo. Se le iscrizioni raggiungono la soglia necessaria confermiamo l'apertura a settembre 2027 e partono i lavori. A rendere possibile questo momento sono le famiglie che scelgono presto.", items: [], highlight: null, featured: true },
       { when: "Gennaio-agosto 2027", title: "Pre-apertura", body: "Allestimento della sede, primi insegnanti, Meet & Discover, attivazione del servizio bus, campagna di iscrizioni.", items: ["I lavori finiscono fra maggio e giugno"], highlight: null },
-      { when: "Settembre 2027", title: "Apertura: dalla Nursery alla Year 3", body: "Arrivano i primi studenti, dai 3 agli 8 anni. Il bus è in servizio e il consiglio dei genitori è attivo.", items: [], highlight: null },
+      { when: "Settembre 2027", title: "Apertura: dalla Nursery alla Year 2", body: "Arrivano i primi studenti, dai 3 ai 7 anni. Il bus è in servizio e il consiglio dei genitori è attivo.", items: [], highlight: null },
       { when: "2028-2031", title: "La scuola cresce", body: "Aprono le classi Year 7–9. I primi alunni continuano il loro percorso qui, e la scuola arriva a 120 studenti.", items: [], highlight: null },
     ],
   },

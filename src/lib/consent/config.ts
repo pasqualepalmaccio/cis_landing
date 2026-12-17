@@ -1,3 +1,4 @@
+import { SITE_TEST } from "@/lib/site-test";
 import { OWNER_READY } from "@/content/legal/owner";
 
 /* Configurazione del consenso: un solo luogo per finalità, cookie, versione e
@@ -40,7 +41,7 @@ export const DECLARED = {
 };
 
 /** Nessun banner senza titolare dichiarato nelle policy (cancello del record). */
-export const TRACKING_ENABLED = OWNER_READY && Object.values(DECLARED).some(Boolean);
+export const TRACKING_ENABLED = !SITE_TEST && OWNER_READY && Object.values(DECLARED).some(Boolean);
 
 /** Pagine dove il Pixel non manda il PageView. Il 23/11 l'utente ha acceso
  *  il PageView anche sulle pagine dei moduli (registrazione, Meet & Discover,

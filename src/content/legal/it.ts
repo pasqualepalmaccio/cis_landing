@@ -1,6 +1,8 @@
 import { TRACKING_ENABLED, DECLARED } from "@/lib/consent/config";
 
 import { SUBMISSION_ENABLED } from "../registration";
+import { SITE_TEST } from "@/lib/site-test";
+import { OPEN_DAY_GIFT_PRIVACY_APPROVED_ON, openDayGiftPrivacy } from "./open-day-gift";
 import { OWNER, POLICY_UPDATED } from "./owner";
 
 /* Privacy e cookie policy in italiano. Bozza tecnica: va validata dal titolare
@@ -72,6 +74,7 @@ export const legalIt = {
           "Nel gestionale li vedono solo segreteria e direzione.",
         ],
       },
+      ...when(SITE_TEST || OPEN_DAY_GIFT_PRIVACY_APPROVED_ON !== null, openDayGiftPrivacy.it),
       {
         title: "La registrazione della presenza agli eventi",
         paragraphs: [

@@ -10,7 +10,7 @@ import { ButtonLink } from "../ui/button-link";
 import { CARD } from "../ui/card";
 import type { EarlyBirdVars } from "@/lib/early-bird/vars";
 
-/* Le condizioni early bird: tre vantaggi, come assicurarseli e il comando
+/* Le condizioni dell'offerta: quattro vantaggi, come assicurarseli e il comando
    che porta alla sezione di prenotazione (modulo o mail, secondo l'interruttore). */
 export function EarlyBirdConditions({ t, vars }: { t: EarlyBirdCopy; vars: EarlyBirdVars }) {
   return (
@@ -21,7 +21,7 @@ export function EarlyBirdConditions({ t, vars }: { t: EarlyBirdCopy; vars: Early
         </p>
       ) : null}
       <SectionHead eyebrow={t.eyebrow} title={t.title} lead={t.lead} />
-      <div className="grid gap-5 md:grid-cols-3">
+      <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
         {t.offers.map((o, i) => (
           <Reveal key={o.value} delay={i * 0.1}>
             <article className={`h-full border-t-4 border-t-gold-500 p-7 ${CARD}`}>
@@ -51,6 +51,10 @@ export function EarlyBirdConditions({ t, vars }: { t: EarlyBirdCopy; vars: Early
             {t.book.cta}
           </ButtonLink>
         </div>
+        {/* Solo un collegamento: nessun dato passa a Calendly dalla pagina. */}
+        <p className="mt-5 text-center text-fg-muted">
+          {t.meeting}: <a href={EARLY_BIRD.meetingUrl} target="_blank" rel="noopener noreferrer" className="break-words font-semibold text-bordeaux underline underline-offset-4">{EARLY_BIRD.meetingUrl.replace("https://", "")}</a>
+        </p>
       </Reveal>
     </Section>
   );
