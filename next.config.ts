@@ -1,7 +1,6 @@
 import type { NextConfig } from "next";
 
 import { NOINDEX_HOST } from "./src/lib/seo";
-import { SITE_TEST } from "./src/lib/site-test";
 
 const isProd = process.env.NODE_ENV === "production";
 
@@ -38,10 +37,6 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   experimental: { globalNotFound: true },
   images: { formats: ["image/avif", "image/webp"] },
-  /* Versione di prova: nessuna rotta riceve dati. Resta solo la sonda. */
-  async rewrites() {
-    return { beforeFiles: SITE_TEST ? [{ source: "/api/:path((?!health$).*)", destination: "/versione-di-prova" }] : [], afterFiles: [], fallback: [] };
-  },
   async redirects() {
     /* Gli indirizzi del sito precedente restano validi: link condivisi,
        segnalibri, risultati di ricerca. */
@@ -77,7 +72,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/:path*",
-        ...(SITE_TEST ? {} : { has: [{ type: "host" as const, value: NOINDEX_HOST }] }),
+        has: [{ type: "host", value: NOINDEX_HOST }],
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
     ];

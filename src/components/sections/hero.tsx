@@ -30,7 +30,7 @@ export function Hero({ lang, t, ica, ctaHref, top }: { lang: Lang; t: Dict["hero
     <section ref={ref} className={`tone-navy relative isolate flex min-h-[94svh] items-end overflow-hidden bg-navy-950 pb-14 sm:min-h-[100svh] sm:pb-20 ${top ? "pt-48 sm:pt-44" : "pt-32"}`}>
       {/* Fotografia: entra da un'apertura che si allarga, poi scorre più lenta della pagina. */}
       <motion.div
-        className="absolute inset-0 -z-20"
+        className="still-on-phone absolute inset-0 -z-20"
         initial={reduce ? false : { clipPath: "inset(18% 22% 18% 22% round 2rem)" }}
         animate={{ clipPath: "inset(0% 0% 0% 0% round 0rem)" }}
         transition={{ duration: 1.6, ease, delay: 0.15 }}
@@ -66,7 +66,7 @@ export function Hero({ lang, t, ica, ctaHref, top }: { lang: Lang; t: Dict["hero
       ) : null}
 
       <Container>
-        <motion.div style={reduce ? undefined : { y: textY, opacity: fade }}>
+        <motion.div className="still-on-phone" style={reduce ? undefined : { y: textY, opacity: fade }}>
           <motion.p
             initial={reduce ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}

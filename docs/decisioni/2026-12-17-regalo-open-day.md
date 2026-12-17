@@ -45,5 +45,8 @@ Typecheck e lint puliti. Non ci sono test automatici in questo repository. Pagin
 - **Aperto**: l'informativa promette la cancellazione delle richieste non concluse entro il 31/03/2027. Oggi niente la esegue: serve un job nel CRM, o un responsabile, prima di quella data.
 - **Aperto**: il doposcuola risulta incluso nella retta fino alle 18:30 e insieme un vantaggio dell'offerta che vale fino a 3.600 euro.
 
-## Versione di prova
-Per far vedere la pagina prima di pubblicarla: applicazione separata, stesso ramo di lavoro, variabile di **build** `NEXT_PUBLIC_SITE_TEST=1` e nessun'altra (niente database, CRM o tag). Fascia su ogni pagina, moduli fermi, rotte `/api` spente tranne la sonda, fuori dai motori di ricerca. Provato il 17/12 con la build di produzione: modulo compilato e premuto, nessun dato parte; senza la variabile il sito si comporta come prima. Da spegnere a pubblicazione avvenuta.
+## Anteprima con password
+Per far vedere la pagina alla scuola prima di aprire l'offerta: `/it/anteprima` e `/en/anteprima`, sul sito stesso (scelta dell'utente: nessun sottodominio né applicazione separata). Il modulo non invia, l'interruttore resta spento, la pagina è fuori dai motori di ricerca. Nel codice c'è solo l'impronta della password (`preview-access.ts`). Da togliere quando l'offerta si apre.
+
+## Apertura su telefono
+Il sito in linea, in rete mobile simulata, mostrava per circa 3,5 secondi uno schermo scuro senza titolo: il testo aspettava gli script e le animazioni. Sotto i 640 px foto, titolo e pulsante ora sono fermi e visibili dal primo disegno della pagina (`still-on-phone`). Vale anche per la home, che usa la stessa apertura.

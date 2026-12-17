@@ -9,8 +9,6 @@ FROM deps AS build
 COPY . .
 # ID pubblici dei tag (variabili di build in Coolify). Vuoti = nessun tag, nessun banner.
 ARG NEXT_PUBLIC_GA4_ID="" NEXT_PUBLIC_GADS_ID="" NEXT_PUBLIC_META_PIXEL_ID=""
-# 1 solo sull'applicazione di prova (src/lib/site-test.ts). Vuota sul sito vero.
-ARG NEXT_PUBLIC_SITE_TEST=""
 ENV NEXT_TELEMETRY_DISABLED=1
 RUN pnpm build
 

@@ -124,3 +124,15 @@
 @utility grain {
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
+
+/* Apertura su telefono: foto, titolo e pulsante si vedono subito, già dall'HTML.
+   Le animazioni aspettano gli script: in rete mobile lasciavano per secondi uno
+   schermo scuro e vuoto (segnalato il 17/12). Da 640 px in su restano. */
+@media (max-width: 639.98px) {
+  .still-on-phone,
+  .still-on-phone [style] {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+}

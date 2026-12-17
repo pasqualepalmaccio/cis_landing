@@ -39,6 +39,8 @@ export const EARLY_BIRD = {
 /** Dove portano tutte le azioni della pagina early bird: la sezione di
  *  prenotazione (il modulo quando è acceso, altrimenti la mail a info@). */
 export const EARLY_BIRD_PATH = "/early-bird";
+/** Anteprima con password: stessa pagina, modulo che non invia. */
+export const PREVIEW_PATH = "/anteprima";
 export const BOOKING_ANCHOR = "#prenota";
 
 export const earlyBirdExpired = (now: Date = new Date()) => now.getTime() > new Date(EARLY_BIRD.deadline).getTime();
