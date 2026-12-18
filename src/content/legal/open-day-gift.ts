@@ -7,7 +7,7 @@ import type { Section } from "./it";
    (AAAA-MM-GG): è anche la nuova data dell'informativa, quella che resta sulla
    prenotazione. La sezione precedente sull'early bird non cambia, perché
    descrive ciò che abbiamo raccolto da chi ha prenotato prima. */
-export const OPEN_DAY_GIFT_PRIVACY_APPROVED_ON: string | null = null;
+export const OPEN_DAY_GIFT_PRIVACY_APPROVED_ON: string | null = "2026-12-18";
 
 /* ── Funzioni non ancora costruite (Fase 2) ──────────────────────────────────
    L'informativa descrive solo trattamenti che esistono davvero (I6). Due parti
