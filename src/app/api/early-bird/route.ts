@@ -131,6 +131,13 @@ export async function POST(request: Request) {
     noticeVersion: POLICY_UPDATED,
     evidence,
     suspicious: false,
+    // Marcatore del Regalo Open Day: l'offerta pubblicata da questa pagina È il
+    // Regalo (contenuto in src/content/early-bird.ts, modulo con solo mese e
+    // anno di nascita, acceso solo con l'informativa regalo approvata). Ogni
+    // invio di questa rotta è dunque una pre-prenotazione «regalo». È il solo
+    // appiglio della cancellazione del 31/03/2027 nel CRM: senza, isGift resta
+    // false e il job non cancella mai nulla (record 2026-12-18).
+    gift: true,
     ...(form.wantsUpdates ? { marketingConsent: { source: "landing-early-bird", textVersion: UPDATES_TEXT_VERSION, evidence: { ...evidence, at: submittedAt } } } : {}),
     ...(form.wantsWhatsapp ? { whatsappConsent: { source: "landing-early-bird", textVersion: WHATSAPP_TEXT_VERSION, evidence: { ...evidence, at: submittedAt } } } : {}),
   };
