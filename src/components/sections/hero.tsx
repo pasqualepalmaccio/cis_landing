@@ -68,9 +68,9 @@ export function Hero({ lang, t, ica, ctaHref, top }: { lang: Lang; t: Dict["hero
       <Container>
         <motion.div className="still-on-phone" style={reduce ? undefined : { y: textY, opacity: fade }}>
           <motion.p
-            initial={reduce ? false : { opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.9, ease }}
+            initial={reduce ? false : { y: 12 }}
+            animate={{ y: 0 }}
+            transition={{ duration: 0.7, delay: 0, ease }}
             className="inline-flex max-w-full items-center gap-2.5 rounded-full border border-white/30 bg-navy-950/50 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] backdrop-blur-md sm:text-xs"
           >
             <span className="relative flex size-2">
@@ -81,24 +81,24 @@ export function Hero({ lang, t, ica, ctaHref, top }: { lang: Lang; t: Dict["hero
           </motion.p>
 
           <h1 className="mt-5 sm:mt-7 font-display text-[clamp(2.3rem,5.2vw,4.6rem)] font-semibold leading-[1.05] tracking-[-0.015em] text-white [text-shadow:0_2px_30px_color-mix(in_oklab,var(--color-navy-950)_60%,transparent)]">
-            <SplitWords lines={t.titleLines} immediate delay={0.7} lineClassName="[&:nth-child(3)]:italic [&:nth-child(3)]:text-gold-300" />
+            <SplitWords lines={t.titleLines} immediate delay={0.1} lineClassName="[&:nth-child(3)]:italic [&:nth-child(3)]:text-gold-300" />
           </h1>
 
           <div className="mt-6 grid items-end gap-10 sm:mt-10 lg:grid-cols-[1fr_auto]">
             <div>
               <motion.p
-                initial={reduce ? false : { opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 1, delay: 1.5, ease }}
+                initial={reduce ? false : { y: 16 }}
+                animate={{ y: 0 }}
+                transition={{ duration: 0.7, delay: 0.08, ease }}
                 className="max-w-md font-display text-xl italic text-white/85 sm:text-2xl"
               >
                 {/* Il motto: claim di marchio, sotto il titolo e più piccolo. */}
                 {t.sub}
               </motion.p>
               <motion.div
-                initial={reduce ? false : { opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 1, delay: 1.7, ease }}
+                initial={reduce ? false : { y: 16 }}
+                animate={{ y: 0 }}
+                transition={{ duration: 0.7, delay: 0.16, ease }}
                 className="mt-6 flex flex-wrap items-center gap-4 sm:mt-8"
               >
                 <Magnetic>
@@ -109,9 +109,9 @@ export function Hero({ lang, t, ica, ctaHref, top }: { lang: Lang; t: Dict["hero
               </motion.div>
               {/* Il curricolo internazionale, con la clausola: l'accordo con l'ICA non è ancora firmato. */}
               <motion.div
-                initial={reduce ? false : { opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 1, delay: 1.9, ease }}
+                initial={reduce ? false : { y: 16 }}
+                animate={{ y: 0 }}
+                transition={{ duration: 0.7, delay: 0.24, ease }}
                 className="mt-7 flex max-w-xl items-center gap-4"
               >
                 <a href="#curricolo" className="shrink-0 rounded-lg bg-cream px-3 py-2">
@@ -126,13 +126,13 @@ export function Hero({ lang, t, ica, ctaHref, top }: { lang: Lang; t: Dict["hero
             <motion.dl
               initial="hidden"
               animate="show"
-              variants={{ show: { transition: { staggerChildren: 0.12, delayChildren: 1.9 } } }}
+              variants={{ show: { transition: { staggerChildren: 0.08, delayChildren: 0.1 } } }}
               className="flex gap-8 border-t border-white/20 pt-6 sm:gap-12 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0"
             >
               {t.facts.map((f) => (
                 <motion.div
                   key={f.label}
-                  variants={{ hidden: reduce ? {} : { opacity: 0, y: 24 }, show: { opacity: 1, y: 0, transition: { duration: 0.9, ease } } }}
+                  variants={{ hidden: reduce ? {} : { y: 18 }, show: { y: 0, transition: { duration: 0.7, ease } } }}
                 >
                   <dt className="sr-only">{f.label}</dt>
                   <dd className="font-display text-3xl font-semibold text-gold-300 sm:text-4xl">{f.value}</dd>
@@ -146,9 +146,9 @@ export function Hero({ lang, t, ica, ctaHref, top }: { lang: Lang; t: Dict["hero
 
       <motion.div
         aria-hidden
-        initial={{ opacity: 0 }}
+        initial={reduce ? false : { opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 2.4 }}
+        transition={{ duration: 0.6, delay: 0.3 }}
         className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 font-label text-[10px] uppercase tracking-[0.3em] text-white/65 lg:flex"
       >
         {t.scroll}

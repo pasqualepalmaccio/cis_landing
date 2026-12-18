@@ -17,7 +17,7 @@ import "../globals.css";
 // Cinzel per etichette brevi in maiuscolo, Source Sans 3 per testo e moduli.
 const cormorant = Cormorant_Garamond({ subsets: ["latin"], weight: ["500", "600"], style: ["normal", "italic"], variable: "--font-cormorant", display: "swap" });
 const cinzel = Cinzel({ subsets: ["latin"], weight: ["600", "700"], variable: "--font-cinzel", display: "swap" });
-const sourceSans = Source_Sans_3({ subsets: ["latin", "cyrillic"], variable: "--font-source-sans", display: "swap" });
+const sourceSans = Source_Sans_3({ subsets: ["latin"], variable: "--font-source-sans", display: "swap" });
 
 export const viewport: Viewport = { themeColor: "#1c3f72" };
 

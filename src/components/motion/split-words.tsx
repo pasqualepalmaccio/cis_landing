@@ -11,7 +11,9 @@ type Props = {
   immediate?: boolean;
 };
 
-/* Ogni parola sale da dietro una maschera, una dopo l'altra. Il testo resta
+/* Ogni parola entra con un lieve scorrimento, una dopo l'altra. A riposo è
+   già nella posizione finale e leggibile (anche senza JS): l'animazione è un
+   abbellimento, non un cancello che nasconde il titolo. Il testo resta
    leggibile dagli screen reader come frase intera. */
 export function SplitWords({ lines, className, lineClassName = "", delay = 0, immediate = false }: Props) {
   const reduce = useReducedMotion();
@@ -25,12 +27,12 @@ export function SplitWords({ lines, className, lineClassName = "", delay = 0, im
           {line.split(" ").map((word, w) => {
             const i = index++;
             return (
-              <span key={w} className="inline-block overflow-hidden pb-[0.12em] align-bottom">
+              <span key={w} className="inline-block pb-[0.12em] align-bottom">
                 <motion.span
                   className="inline-block will-change-transform"
                   variants={{
-                    hidden: { y: "110%", rotate: 4 },
-                    show: { y: "0%", rotate: 0, transition: { duration: 1.05, delay: delay + i * 0.065, ease: [0.16, 1, 0.3, 1] } },
+                    hidden: { y: "16%" },
+                    show: { y: "0%", transition: { duration: 0.7, delay: delay + i * 0.04, ease: [0.16, 1, 0.3, 1] } },
                   }}
                 >
                   {word}
