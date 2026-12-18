@@ -19,7 +19,7 @@ export const EARLY_BIRD = {
   /** L'INTERRUTTORE dell'offerta. Spento: la pagina dice che l'offerta è
    *  chiusa e la rotta non accetta invii. Si accende solo dopo il CRM e con
    *  l'informativa approvata (passi esatti nel record 2026-12-17). */
-  FORM: false as boolean,
+  FORM: true as boolean,
   /** Il sito richiama l'offerta (banner e pulsanti in home, riquadro in
    *  registrazione). Acceso il 20/11 su richiesta della scuola, spento il
    *  24/11 su richiesta di Claudia: la pagina early bird si raggiunge solo
