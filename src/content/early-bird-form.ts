@@ -8,8 +8,9 @@ import type { Lang } from "./index";
    modulo non assegna un posto, lo assegna il bonifico. */
 
 /** Versione del testo della casella WhatsApp: va nel registro del CRM con ogni
- *  consenso. Si cambia quando cambia il testo di «whatsapp». */
-export const WHATSAPP_TEXT_VERSION = "2026-12-17";
+ *  permesso. Si cambia quando cambia il testo di «whatsapp». Dal 18/12 la casella
+ *  è un permesso di contatto (come phoneContactOk), non un consenso a invii. */
+export const WHATSAPP_TEXT_VERSION = "2026-12-18";
 
 export const earlyBirdFormCopy = {
   it: {
@@ -18,7 +19,7 @@ export const earlyBirdFormCopy = {
     parent: { title: "Genitore", firstName: "Nome", lastName: "Cognome", email: "Email", phone: "Telefono" },
     children: { title: "Figli", sub: "Uno per ogni bambino che vuoi pre-prenotare, con ingresso a settembre 2027.", child: "Figlio {n}", firstName: "Nome", lastName: "Cognome", birth: "Mese e anno di nascita", birthMonth: "Mese", birthYear: "Anno", add: "Aggiungi un figlio", remove: "Togli" },
     extra: { title: "Altre informazioni", bus: "Ti interessa il servizio bus?", busOptions: [{ v: "", label: "Non indicato" }, { v: "yes", label: "Sì" }, { v: "no", label: "No" }, { v: "unsure", label: "Non so ancora" }], city: "In che città vivrete all'ingresso?", message: "Messaggio", messageHint: "Facoltativo. Non scrivere qui informazioni sulla salute dei bambini: ne parliamo a voce." },
-    terms: { show: "Leggi i termini e condizioni Regalo Open Day", accept: "Ho letto e accetto i termini e condizioni Regalo Open Day.", privacyBefore: "Ho letto l'", privacyLink: "informativa privacy", privacyAfter: ".", updates: "Vorrei ricevere aggiornamenti sulla scuola via email (facoltativo, puoi annullare quando vuoi).", whatsapp: "Accetto di ricevere aggiornamenti sulla scuola anche via WhatsApp (facoltativo, posso revocare in qualsiasi momento)." },
+    terms: { show: "Leggi i termini e condizioni Regalo Open Day", accept: "Ho letto e accetto i termini e condizioni Regalo Open Day.", privacyBefore: "Ho letto l'", privacyLink: "informativa privacy", privacyAfter: ".", updates: "Vorrei ricevere aggiornamenti sulla scuola via email (facoltativo, puoi annullare quando vuoi).", whatsapp: "Acconsento a essere contattato/a anche via WhatsApp per la pre-prenotazione e la scuola (facoltativo, posso revocare in qualsiasi momento)." },
     required: "I campi con * sono obbligatori.",
     submit: "Invia la pre-prenotazione",
     sending: "Invio in corso…",
@@ -45,7 +46,7 @@ export const earlyBirdFormCopy = {
     parent: { title: "Parent", firstName: "First name", lastName: "Last name", email: "Email", phone: "Phone" },
     children: { title: "Children", sub: "One for each child you want to pre-book, for entry in September 2027.", child: "Child {n}", firstName: "First name", lastName: "Last name", birth: "Month and year of birth", birthMonth: "Month", birthYear: "Year", add: "Add a child", remove: "Remove" },
     extra: { title: "Other information", bus: "Are you interested in the bus service?", busOptions: [{ v: "", label: "Not specified" }, { v: "yes", label: "Yes" }, { v: "no", label: "No" }, { v: "unsure", label: "Not sure yet" }], city: "Which town will you live in at entry?", message: "Message", messageHint: "Optional. Please do not write about your children's health here: we will talk about it in person." },
-    terms: { show: "Read the Open Day gift terms and conditions", accept: "I have read and accept the Open Day gift terms and conditions.", privacyBefore: "I have read the ", privacyLink: "privacy notice", privacyAfter: ".", updates: "I would like to receive email updates about the school (optional, you can unsubscribe at any time).", whatsapp: "I agree to receive updates about the school via WhatsApp too (optional, I can withdraw at any time)." },
+    terms: { show: "Read the Open Day gift terms and conditions", accept: "I have read and accept the Open Day gift terms and conditions.", privacyBefore: "I have read the ", privacyLink: "privacy notice", privacyAfter: ".", updates: "I would like to receive email updates about the school (optional, you can unsubscribe at any time).", whatsapp: "I agree to also be contacted via WhatsApp about the pre-booking and the school (optional, I can withdraw at any time)." },
     required: "Fields marked * are required.",
     submit: "Send the pre-booking",
     sending: "Sending…",

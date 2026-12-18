@@ -1,6 +1,7 @@
 import type { EarlyBirdCopy } from "@/content/early-bird";
 import { BOOKING_ANCHOR, EARLY_BIRD } from "@/content/early-bird";
 import { fill } from "@/content/open-day";
+import { OPEN_DAY_GIFT_CALENDLY_URL } from "@/content/legal/open-day-gift";
 
 import { Section } from "../layout/section";
 import { Reveal } from "../motion/reveal";
@@ -51,10 +52,13 @@ export function EarlyBirdConditions({ t, vars }: { t: EarlyBirdCopy; vars: Early
             {t.book.cta}
           </ButtonLink>
         </div>
-        {/* Solo un collegamento: nessun dato passa a Calendly dalla pagina. */}
-        <p className="mt-5 text-center text-fg-muted">
-          {t.meeting}: <a href={EARLY_BIRD.meetingUrl} target="_blank" rel="noopener noreferrer" className="break-words font-semibold text-bordeaux underline underline-offset-4">{EARLY_BIRD.meetingUrl.replace("https://", "")}</a>
-        </p>
+        {/* Solo un collegamento: nessun dato passa a Calendly dalla pagina. Finché
+            la scuola non dà l'URL vero dell'account (Fase 2) il link non compare. */}
+        {OPEN_DAY_GIFT_CALENDLY_URL ? (
+          <p className="mt-5 text-center text-fg-muted">
+            {t.meeting}: <a href={OPEN_DAY_GIFT_CALENDLY_URL} target="_blank" rel="noopener noreferrer" className="break-words font-semibold text-bordeaux underline underline-offset-4">{OPEN_DAY_GIFT_CALENDLY_URL.replace("https://", "")}</a>
+          </p>
+        ) : null}
       </Reveal>
     </Section>
   );

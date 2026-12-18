@@ -33,8 +33,12 @@ export const EARLY_BIRD = {
   afterSchoolHour: 8,
   /** Fine dell'offerta: il 15 gennaio 2027 compreso, ora di Roma. */
   deadline: "2027-01-15T23:59:59+01:00",
-  meetingUrl: "https://calendly.com/cis-colico-info/30min",
 } as const;
+
+/* Il link ai colloqui su Calendly è una funzione di Fase 2: finché la scuola non
+   fornisce l'URL vero dell'account (info@cis-colico.com) resta spento e non
+   compare in pagina. L'interruttore è OPEN_DAY_GIFT_CALENDLY_URL in
+   src/content/legal/open-day-gift.ts, dove è anche l'informativa relativa. */
 
 /** Dove portano tutte le azioni della pagina early bird: la sezione di
  *  prenotazione (il modulo quando è acceso, altrimenti la mail a info@). */
